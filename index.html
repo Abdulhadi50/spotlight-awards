@@ -415,7 +415,8 @@ const rw=()=>CFG.refReward===1?'ماسة واحدة':CFG.refReward+' ماسة';
 const API='https://spotlight-awards-api.starlimitedcom.workers.dev';
 const uidOf=()=>{try{return W.initDataUnsafe.user.id}catch(e){return 123456789}};
 const APPLINK='https://t.me/spotlight_awards_bot?start=';
-const refLink=()=>{const l=(S.ref&&S.ref.link)||'';const m=l.match(/(?:startapp=|start=)(ref_[A-Za-z0-9_]+)/);return APPLINK+(m?m[1]:('ref_'+uidOf()))};
+const REFLINK='https://t.me/spotlight_awards_bot/app?startapp=';
+const refLink=()=>{const l=(S.ref&&S.ref.link)||'';const m=l.match(/(?:startapp=|start=)(ref_[A-Za-z0-9_]+)/);return REFLINK+(m?m[1]:('ref_'+uidOf()))};
 const CAN=()=>!!(INTG&&W.initData);
 let _sv=null;function svT(v){const t=typeof v==='number'?(v<1e12?v*1000:v):Date.parse(v);if(isFinite(t))_sv={t:t,p:performance.now()}}
 const nowS=()=>_sv?_sv.t+(performance.now()-_sv.p):null;
@@ -435,7 +436,7 @@ async function loadMe(){if(!CAN()){S.err=true;render();return}loadC();
 const sp=(()=>{try{const p=W.initDataUnsafe.start_param;if(p)return p}catch(e){}try{const u=new URLSearchParams(location.search).get('start');if(u)return u}catch(e){}return ''})();const had=S.aw!==null,sig0=awSig();
 try{const j=await api('/api/bootstrap');applyBoot(j);S.live=true;S.err=false;S.awErr=0;
 const dl=sp.match(/^n_(\d+)_(\d+)(?:_r_(\d+))?$/);if(dl&&!sessionStorage.getItem('vsh_dl')){sessionStorage.setItem('vsh_dl','1');S.tab='aw';openAw(Number(dl[1]));const aid=Number(dl[1]);if(!AD[aid])await loadAwD(aid);openNom(Number(dl[2]))}
-if(sp==='invite'&&!sessionStorage.getItem('vsh_di')){sessionStorage.setItem('vsh_di','1');S.tab='rw'}
+if(sp==='invite'&&!S._di){S._di=1;S.tab='rw'}
 const m=sp.match(/^ref_(\d+)$/);
 if(m)markRefd();
 if(m&&!sessionStorage.getItem('vsh_ra')){sessionStorage.setItem('vsh_ra','1');try{const j2=await api('/api/referral/apply','POST',{inviter_id:Number(m[1])});if(j2&&j2.applied){if(typeof j2.balance==='number')S.bal=j2.balance}}catch(e){}}
