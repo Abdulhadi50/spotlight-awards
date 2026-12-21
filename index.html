@@ -1869,6 +1869,7 @@ var A={feed:null,mine:null,pend:null,form:{kind:'task',diamonds:100,days:1,image
 function T(a,e){return (String(document.documentElement.lang||'ar').slice(0,2)==='en')?e:a}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function dm(sz){sz=sz||15;return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" style="vertical-align:-2px"><path d="M12 2.5l6.2 7.2L12 21.5 5.8 9.7z" fill="#1d9bf0"/></svg>'}
+function dt(v){if(v===null||v===undefined||v==='')return null;if(typeof v==='number'||/^\d+(\.\d+)?$/.test(String(v))){var n=Number(v);if(n<1e11)n*=1000;return new Date(n)}var d=new Date(v);return isNaN(d.getTime())?null:d}
 function num(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
 function api(p,m,b){
  var id='';try{id=window.Telegram.WebApp.initData||''}catch(e){}
@@ -1925,7 +1926,7 @@ function minePage(){
   var sub=(a.kind==='banner'?(T('بانر','Banner')+' · '+a.days+' '+T('يوم','days')+' · '+a.diamonds+' '+dm(12)):(T('مهمة','Task')+' · '+(a.users_total||Math.floor((a.diamonds||0)/2))+' '+T('مستخدم','users')));
   var h2='<div class="ads-row">'+im+'<div class="ads-t"><b>'+esc(a.title)+'</b><small>'+sub+'</small></div>'+statusChip(a.status)+'</div>';
   if(a.kind==='task'&&a.status==='active')h2+='<div class="ads-prog"><i style="width:'+Math.min(100,Math.round(100*a.users_done/Math.max(1,(a.users_total||Math.floor((a.diamonds||0)/2)))))+'%"></i></div><div class="ads-t"><small>'+a.users_done+' / '+(a.users_total||Math.floor((a.diamonds||0)/2))+' '+T('مستخدم','users')+'</small></div>';
-  if(a.kind==='banner'&&a.status==='active'&&a.ends_at)h2+='<div class="ads-t" style="margin-top:8px"><small>'+T('ينتهي','Ends')+' '+new Date(a.ends_at).toLocaleString()+'</small></div>';
+  var de=dt(a.ends_at);if(a.kind==='banner'&&a.status==='active'&&de)h2+='<div class="ads-t" style="margin-top:8px"><small>'+T('ينتهي','Ends')+' '+de.toLocaleString()+'</small></div>';
   if(a.status==='rejected')h2+='<div class="ads-t" style="margin-top:8px"><small>'+T('أُعيدت','Refunded')+' '+a.diamonds+' '+dm(12)+' '+T('إلى رصيدك','to your balance')+(a.reason?' · '+esc(a.reason):'')+'</small></div>';
   return h2;
  });
@@ -1933,7 +1934,7 @@ function minePage(){
   var sub=(a.kind==='banner'?(T('بانر','Banner')+' · '+a.days+' '+T('يوم','days')+' · '+a.diamonds+' '+dm(12)):(T('مهمة','Task')+' · '+(a.users_total||Math.floor((a.diamonds||0)/2))+' '+T('مستخدم','users')));
   var inner='<div class="ads-row">'+im+'<div class="ads-t"><b>'+esc(a.title)+'</b><small>'+sub+'</small></div>'+statusChip(a.status)+'</div>';
   if(a.kind==='task'&&a.status==='active')inner+='<div class="ads-prog"><i style="width:'+Math.min(100,Math.round(100*a.users_done/Math.max(1,(a.users_total||Math.floor((a.diamonds||0)/2)))))+'%"></i></div><div class="ads-t"><small>'+a.users_done+' / '+(a.users_total||Math.floor((a.diamonds||0)/2))+' '+T('مستخدم','users')+'</small></div>';
-  if(a.kind==='banner'&&a.status==='active'&&a.ends_at)inner+='<div class="ads-t" style="margin-top:8px"><small>'+T('ينتهي','Ends')+' '+new Date(a.ends_at).toLocaleString()+'</small></div>';
+  var de2=dt(a.ends_at);if(a.kind==='banner'&&a.status==='active'&&de2)inner+='<div class="ads-t" style="margin-top:8px"><small>'+T('ينتهي','Ends')+' '+de2.toLocaleString()+'</small></div>';
   if(a.status==='rejected')inner+='<div class="ads-t" style="margin-top:8px"><small>'+T('أُعيدت','Refunded')+' '+a.diamonds+' '+dm(12)+' '+T('إلى رصيدك','to your balance')+(a.reason?' · '+esc(a.reason):'')+'</small></div>';
   return card(inner);
  }).join('');
