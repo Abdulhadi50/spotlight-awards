@@ -1882,6 +1882,7 @@ function api2(p,m,b){
 function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},2200)}
 function sheet(h){var m=document.getElementById('modal'),sh=document.getElementById('sheet');if(!m||!sh)return;sh.innerHTML=h;m.classList.add('on')}
 function close_(){var m=document.getElementById('modal');if(m)m.classList.remove('on')}
+function money(n){return '<b>'+fmtN(n)+' <span>Stars</span></b>'}
 function imgOf(a){return a&&a.image?a.image:''}
 function back(){var ic='';try{ic=IC.back}catch(x){}return '<button class="back" data-c="go(\'acc\')">'+ic+'</button>'}
 function head(t){return '<div class="ttl"><h1>'+t+'</h1><span></span></div>'}
@@ -2137,6 +2138,7 @@ return {page:page,enter:enter,openTask:openTask,start:startTask,filt:setFilt,kin
 Object.assign(window,{adsOpen:window.ADS.openTask,adsStart:window.ADS.start,adsFilt:window.ADS.filt,adsKind:window.ADS.kind,adsPick:window.ADS.pick,adsSend:window.ADS.send,adsTopup:window.ADS.topup,adsApprove:window.ADS.approve,adsReject:window.ADS.reject});
 try{Object.assign(FN,{adsOpen:window.ADS.openTask,adsStart:window.ADS.start,adsFilt:window.ADS.filt,adsKind:window.ADS.kind,adsPick:window.ADS.pick,adsSend:window.ADS.send,adsTopup:window.ADS.topup,adsApprove:window.ADS.approve,adsReject:window.ADS.reject,go:window.go});}catch(e){}
 </script>
+
 
 
 
