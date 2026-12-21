@@ -1877,7 +1877,8 @@ function toast(m){var t=document.getElementById('toast');if(!t)return;t.textCont
 function sheet(h){var m=document.getElementById('modal'),s=document.getElementById('sheet');if(!m||!s)return;s.innerHTML=h;m.classList.add('on')}
 function close_(){var m=document.getElementById('modal');if(m)m.classList.remove('on')}
 function nav(t){try{var host=document.getElementById('app')||document.body;var d=document.createElement('div');d.setAttribute('data-c',"go('"+t+"')");d.style.display='none';host.appendChild(d);d.click();d.remove()}catch(e){}}
-function refresh(){var v=document.getElementById('views');if(!v)return;try{v.innerHTML=page(A._tab||'tk');afterRender()}catch(e){}}
+function bbSync(){try{var a=(window.Telegram&&window.Telegram.WebApp)||null;if(!a||!a.BackButton)return;var t=A._tab||'tk';if(t==='tk')a.BackButton.hide();else a.BackButton.show()}catch(e){}}
+function refresh(){var v=document.getElementById('views');if(!v)return;try{v.innerHTML=page(A._tab||'tk');afterRender();bbSync()}catch(e){}}
 
 function head(t){return '<div class="ttl"><h1>'+t+'</h1><span></span></div>'}
 function card(inner,style){return '<div class="card ads-card"'+(style?' style="'+style+'"':'')+'>'+inner+'</div>'}
