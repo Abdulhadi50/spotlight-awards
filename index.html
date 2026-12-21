@@ -1872,13 +1872,17 @@ window.addEventListener("resize",later);
 <script>
 window.ADS=(function(){
 var A={feed:null,mine:null,pend:null,form:{kind:'task',stars:10,days:1,image:''},busy:false,started:null,timer:0,idx:0};
-function T(a,e){try{return T4(a,e,a,e)}catch(x){return a}}
-function fmtN(n){try{return fmt(n)}catch(x){return String(n)}}
-function api2(p,m,b){return api(p,m,b)}
-function dm(){try{return dia('','width="13" height="13"')}catch(x){return ''}}
-function money(n){return '<b>'+fmtN(n)+' <span>Stars</span></b>'}
+function T(a,e){return (String(document.documentElement.lang||'ar').slice(0,2)==='en')?e:a}
+function esc2(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dm(){return '<svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-2px"><path d="M12 2.5l6.2 7.2L12 21.5 5.8 9.7z" fill="#1d9bf0"/></svg>'}
+function fmtN(n){try{return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}catch(x){return String(n)}}
+function api2(p,m,b){
+ var id='';try{id=window.Telegram.WebApp.initData||''}catch(e){}
+ return fetch('https://spotlight-awards-api.starlimitedcom.workers.dev'+p,{method:m||'GET',headers:Object.assign({'Authorization':'tma '+id},b?{'Content-Type':'application/json'}:{}),body:b?JSON.stringify(b):undefined}).then(function(r){return r.text().then(function(tx){var j=null;try{j=JSON.parse(tx)}catch(e){}if(!r.ok){var er=new Error((j&&j.error)||('http_'+r.status));er.status=r.status;throw er}return j})})}
+function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},2200)}
+function sheet(h){var m=document.getElementById('modal'),sh=document.getElementById('sheet');if(!m||!sh)return;sh.innerHTML=h;m.classList.add('on')}
+function close_(){var m=document.getElementById('modal');if(m)m.classList.remove('on')}
 function imgOf(a){return a&&a.image?a.image:''}
-function esc2(s){try{return esc(s)}catch(x){return String(s==null?'':s)}}
 function back(){var ic='';try{ic=IC.back}catch(x){}return '<button class="back" data-c="go(\'acc\')">'+ic+'</button>'}
 function head(t){return '<div class="ttl"><h1>'+t+'</h1><span></span></div>'}
 
@@ -2113,6 +2117,19 @@ function boot(){
   api2('/api/ads/feed','GET').then(function(j){A.feed=j;afterRender()}).catch(function(){});
   api2('/api/ads/mine','GET').then(function(j){A.mine=j;try{render()}catch(e){}}).catch(function(){});
 }
+function navTo(t){try{var d=document.createElement('div');d.setAttribute('data-c',"go('"+t+"')");d.style.display='none';document.body.appendChild(d);d.click();d.remove()}catch(e){}}
+document.addEventListener('click',function(e){
+  var el=e.target&&e.target.closest?e.target.closest('[data-c]'):null;
+  if(!el)return;
+  var c=el.getAttribute('data-c')||'';
+  var m=/^ads(Open|Start|Filt|Kind|Pick|Send|Topup|Approve|Reject|Go)\((.*)\)$/.exec(c);
+  if(!m)return;
+  e.preventDefault();e.stopPropagation();
+  var f={Open:openTask,Start:startTask,Filt:setFilt,Kind:setKind,Pick:pick,Send:send,Topup:topup,Approve:approve,Reject:reject,Go:navTo}[m[1]];
+  if(!f)return;
+  var a=m[2].trim()?m[2].split(',').map(function(x){x=x.trim();return /^-?\d+$/.test(x)?Number(x):x.replace(/^'|'$/g,'')}):[];
+  f.apply(null,a);
+},true);
 document.addEventListener('visibilitychange',onReturn);
 window.addEventListener('focus',onReturn);
 return {page:page,enter:enter,openTask:openTask,start:startTask,filt:setFilt,kind:setKind,pick:pick,send:send,topup:topup,approve:approve,reject:reject,balLbl:balLbl,afterRender:afterRender,boot:boot,_A:A};
@@ -2120,5 +2137,9 @@ return {page:page,enter:enter,openTask:openTask,start:startTask,filt:setFilt,kin
 Object.assign(window,{adsOpen:window.ADS.openTask,adsStart:window.ADS.start,adsFilt:window.ADS.filt,adsKind:window.ADS.kind,adsPick:window.ADS.pick,adsSend:window.ADS.send,adsTopup:window.ADS.topup,adsApprove:window.ADS.approve,adsReject:window.ADS.reject});
 try{Object.assign(FN,{adsOpen:window.ADS.openTask,adsStart:window.ADS.start,adsFilt:window.ADS.filt,adsKind:window.ADS.kind,adsPick:window.ADS.pick,adsSend:window.ADS.send,adsTopup:window.ADS.topup,adsApprove:window.ADS.approve,adsReject:window.ADS.reject,go:window.go});}catch(e){}
 </script>
+
+
+
+
 
 </body></html>
