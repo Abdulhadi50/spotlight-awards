@@ -87,7 +87,7 @@
 #app .rib.g{background:var(--green)}
 #app .nav{position:absolute;left:16px;right:16px;bottom:calc(16px + var(--bot));height:70px;border-radius:35px;z-index:30;background:var(--nav);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border:1px solid var(--nav-bd);display:flex;padding:4px;transition:opacity .2s,transform .25s}
 #app .nav.hid{opacity:0;pointer-events:none;transform:translateY(20px)}
-#app .nav .ind{position:absolute;top:5px;bottom:5px;right:5px;width:calc((100% - 10px)/4);border-radius:30px;background:var(--ind);-webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);box-shadow:inset 0 0 0 1px var(--ind-bd);transform:translateX(calc(var(--i,0)*-100%));transition:transform .32s cubic-bezier(.3,.9,.3,1)}
+#app .nav .ind{position:absolute;top:5px;bottom:5px;right:5px;width:calc((100% - 10px)/5);border-radius:30px;background:var(--ind);-webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);box-shadow:inset 0 0 0 1px var(--ind-bd);transform:translateX(calc(var(--i,0)*-100%));transition:transform .32s cubic-bezier(.3,.9,.3,1)}
 #app .nav button{all:unset;position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--tx3);cursor:pointer;transition:color .25s}
 #app .nav button svg,#app .nav button img{width:25px;height:25px}
 #app .nav button.act{color:var(--bl);font-weight:600}
@@ -564,7 +564,7 @@ window.__hxHome=function(lang){
  function sv(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
  var TL=[['all',I.grid],['paid',I.card],['free',I.gift],['end',I.done],['top',I.trend]];
  var h='<div class="hx-wrap" data-l="'+lang+'">';
- h+='<div class="hx-bn"><div class="hxs-track"><div class="hxs-s" style="background-image:url(3-banner-nominate-900.webp)"></div><div class="hxs-s" style="background-image:url(1-banner-golden-flag-900.webp)"></div><div class="hxs-s" style="background-image:url(2-banner-invite-900.webp)"></div></div><div class="hxd"><i></i><i></i><i></i></div></div>';
+h+='<div class="hx-bn ads-bn" id="adsBn"></div>';
  h+='<div class="hx-cats">'+TL.map(function(t,i){return '<button class="hx-cat'+(i?'':' on')+'" data-cat="'+t[0]+'"><span class="hx-sq">'+sv(t[1])+'</span><b>'+T('t_'+t[0])+'</b></button>'}).join('')+'</div>';
  h+='<div class="hx-srch"><div class="hx-pill">'+sv(I.search)+'<input class="hx-q" type="search" autocomplete="off" placeholder="'+T('q')+'"></div><button class="hx-rb">'+sv(I.sliders)+'</button></div>';
  h+='<div class="hx-chips">'+[['sort','sort',1],['newest','newest',0],['allawards','allawards',0]].map(function(c){return '<button class="hx-chip" data-chip="'+c[1]+'">'+T(c[0])+(c[2]?sv(I.chev):'')+'</button>'}).join('')+'</div>';
@@ -689,7 +689,7 @@ user:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1
 back:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.200 5.500l6.500 6.500-6.500 6.500"/></svg>`,
 chev:`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#b4b7bf" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M14.800 5.500L8.300 12l6.500 6.500"/></svg>`,
 };
-const S={live:true,gf:null,packs:[],tx:[],ref:{n:0,earned:0,link:'',inviteId:''},tab:'aw',cid:null,bal:0,nfj:true,tabs:['aw','rw','wl','acc']};
+const S={live:true,gf:null,packs:[],tx:[],ref:{n:0,earned:0,link:'',inviteId:''},tab:'aw',cid:null,bal:0,nfj:true,tabs:['aw','tk','rw','wl','acc']};
 const THK='sa_theme';
 const thGet=()=>{try{const v=localStorage.getItem(THK);if(v==='dark'||v==='light')return v}catch(e){}return 'dark'};
 const thApply=()=>{try{document.documentElement.setAttribute('data-theme',S.th==='dark'?'dark':'light')}catch(e){}};
@@ -702,7 +702,7 @@ IC.trophy=IC.trophyN.replace('<svg ','<svg style="color:#1d9bf0" ');
 IC.gift='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="4" rx="1.200"/><path d="M5.500 13v5.500A1.500 1.500 0 007 20h10a1.500 1.500 0 001.500-1.500V13M12 9v11"/><path d="M12 9C9.500 9 8 8 8 6.700 8 5.600 8.900 5 9.800 5 11 5 12 6.500 12 9zM12 9c2.500 0 4-1 4-2.300C16 5.600 15.100 5 14.200 5 13 5 12 6.500 12 9z"/></svg>';
 IC.wallet='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.500A2.500 2.500 0 016.500 5H18a1.500 1.500 0 011.500 1.500V9"/><path d="M4 7.500V17a2 2 0 002 2h12.500a1.500 1.500 0 001.500-1.500v-8A1.500 1.500 0 0018.500 8H6.500A2.500 2.500 0 014 5.500"/><circle cx="16" cy="13.500" r="1.100" fill="currentColor"/></svg>';
 IC.plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>';
-const tabsMeta={aw:['الجوائز',IC.trophyN],rw:['المكافآت',IC.gift],wl:['المحفظة',IC.wallet],acc:['حسابي',IC.user]};
+const tabsMeta={aw:['الجوائز',IC.trophyN],tk:['المهام','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 6.5h4M4.5 12h4M4.5 17.5h4"/><path d="M12 6.5h7M12 12h7M12 17.5h5"/></svg>'],rw:['المكافآت',IC.gift],wl:['المحفظة',IC.wallet],acc:['حسابي',IC.user]};
 const navK=()=>(['adm','usr','pg','tx','awd','awc','abt'].includes(S.tab)?'acc':(S.tab==='tp'||S.tab==='wd')?'wl':S.tab);
 function renderNav(){const n=$('#nav');if(!n.dataset.b){n.innerHTML='<div class="ind" id="ind"></div>'+S.tabs.map(k=>`<button data-c="go('${k}')" data-k="${k}">${tabsMeta[k][1]}${tr(tabsMeta[k][0])}</button>`).join('');n.dataset.b=1}
 n.querySelectorAll('button').forEach(b=>b.classList.toggle('act',b.dataset.k===(navK())));$('#ind').style.setProperty('--i',S.tabs.indexOf(navK()));n.classList.toggle('hid',S.aid!=null||S.us==='banned'||S.us==='restricted')}
@@ -725,7 +725,9 @@ if(S.tab==='acc'){const u=tgUser(),nm=[u.first_name,u.last_name].filter(Boolean)
 const row=(k,col,lbl,act,val)=>`<div class="li tap" data-c="${act}"><div class="si" style="background:${col}">${SFI[k]}</div><div class="t">${lbl}</div>${val?`<span class="rowv">${val}</span>`:''}${IC.chev}</div>`;
 h=`<div class="view"><div class="pfc">${DD.map(d=>`<img class="dd" src="${HDLT}" alt="" width="${Math.round(d[2]*0.6)}" height="${Math.round(d[2]*0.6)}" style="left:calc(50% + ${d[0]}px);top:${Math.round((d[1]+120)*0.72)}px;transform:rotate(${d[3]}deg)">`).join('')}<div class="pfh">${u.photo_url?`<img class="av" src="${esc(u.photo_url)}" alt="" referrerpolicy="no-referrer">`:`<div class="av">${esc((nm||'?').charAt(0).toUpperCase())}</div>`}<h2>${esc(nm||L('مستخدم تيليجرام','Telegram user'))}</h2>${u.username?`<p>@${esc(u.username)}</p>`:''}</div></div>
 <div class="card" style="margin-top:12px"><div class="gl">${L('الإعدادات العامة','General settings')}</div>${row('globe','#ae42e9',L('اللغة','Language'),'lgOpen()',LNM[S.lang])}${row('moon','#5b6472',L('الوضع الداكن','Dark mode','Тёмная тема','Koyu mod'),'thToggle()',thLbl())}${row('clock','#0e9eff',L('سجل المعاملات','Transaction history'),"go('tx')")}</div>
+<div class="card" style="margin-top:12px"><div class="gl">${T4('الإعلانات','Ads','Реклама','Reklam')}</div>${row('mega','#1d9bf0',T4('إعلاناتي','My ads','Моя реклама','Reklamlarım'),"go('am')",window.ADS?window.ADS.balLbl():'')}</div>
 <div class="card" style="margin-top:12px"><div class="gl">${T4('الإشعارات','Notifications','Уведомления','Bildirimler')}</div><div class="li tap" data-c="fjTgl()"><div class="si" style="background:#ffbb21">${SFI.bell}</div><div class="t">${T4('إشعار انضمام صديق','Friend joined notices','Уведомления о присоединении друзей','Arkadaş katılım bildirimleri')}</div><span class="sw2 ${S.nfj?'on':''}"><i></i></span></div></div>
+${S.admin?`<div class="card" style="margin-top:12px"><div class="li tap" data-c="go('aa')"><div class="si" style="background:#7653ff">${SFI.mega}</div><div class="t">إعلانات بانتظار الموافقة</div>${IC.chev}</div></div>`:''}
 ${S.admin?`<div class="card" style="margin-top:12px"><div class="li tap" data-c="go('adm')"><div class="mini">${IC.trophy}</div><div class="t">إدارة الجوائز<small>إضافة الجوائز والمرشحين وتعديلها</small></div></div></div>`:''}
 <div class="card" style="margin-top:12px">${row('info','#1d9bf0',T4('عن التطبيق','About the app','О приложении','Uygulama hakkında'),'abtOpen()')}${row('help','#18aeff',L('الأسئلة الشائعة','FAQ'),"openPg('faq')")}${row('mega','#1d9bf0',T4('القناة','Channel','Канал','Kanal'),"openTgH('SpotlightAwardsChannel')")}${row('chat','#ff9c12',L('التواصل مع الدعم','Contact support'),'openSupport()')}</div>
 <div class="card" style="margin-top:12px">${row('hand','#2465ff',L('سياسة الخصوصية','Privacy policy'),"openPg('privacy')")}${row('doc','#5e44eb',L('اتفاقية المستخدم','User agreement'),"openPg('terms')")}</div></div>`}
@@ -747,11 +749,12 @@ if(S.tab==='rw'){h=`<div class="view"><div class="ttl"><h1>المكافآت</h1>
 <div class="rearn"><div class="l">أرباح الإحالة</div><div class="v"><span>${fmt(S.ref.earned)}</span>${dia('','width="34" height="34"')}</div><div class="sb">عدد الأصدقاء المنضمين عبر رابطك: <b>${S.ref.n}</b></div></div>
 <div class="rbtns"><button class="btn g" data-c="copyRef()">نسخ الرابط</button><button class="btn" data-c="shareRef()">دعوة</button></div>
 ${S.ref.inviteId?`<div class="rman"><h3>رمز الدعوة</h3><div class="rin rcode"><span id="rcv">${S.ref.inviteId}</span><button class="btn" data-c="copyCode()">نسخ</button></div></div>`:''}${showRefIn()?`<div class="rman"><h3>أدخل رمز الدعوة</h3><p>إذا لم تنضم عبر رابط دعوة، فأدخل رمز الصديق الذي دعاك للحصول على المكافأة.</p><div class="rin"><input id="rin" type="text" inputmode="numeric" placeholder="رمز الداعي" autocomplete="off"><button class="btn" data-c="subRef()">تأكيد</button></div></div>`:''}</div>`}
+if(S.tab==='tk'||S.tab==='am'||S.tab==='an'||S.tab==='aa'){h=window.ADS.page(S.tab)}
 if(S.err&&S.tab!=='aw'&&S.tab!=='adm')h=h.replace(/(<div class="view[^"]*">)/,'$1<div class="errv"><div class="card errc"><div class="errt">'+(CAN()?'تعذّر الاتصال بالخادم':'يُفتح هذا التطبيق من داخل تيليجرام')+'</div>'+(CAN()?'<button class="btn" data-c="retry()">إعادة المحاولة</button>':'')+'</div></div>');
 const re=vMount(V,h);renderNav();
 if(re)postLite();else post()}
 function post(){trDom($('#app'));postLite()}
-function postLite(){setTimeout(initTgs,0);initLot();const V=$('#views');const tb=$('#tbar'),vw=V.querySelector('.view');
+function postLite(){try{if(window.ADS)window.ADS.afterRender()}catch(e){}setTimeout(initTgs,0);initLot();const V=$('#views');const tb=$('#tbar'),vw=V.querySelector('.view');
 tb.classList.remove('on');const fb=$('#fbal');fb.innerHTML=`${fmt(S.bal)} ${dia('#1d9bf0','width="14" height="14"')}`;fb.classList.toggle('on',S.aid==null);
 if(vw&&!vw.__sb){vw.__sb=1;vw.addEventListener('scroll',()=>tb.classList.toggle('on',vw.scrollTop>24),{passive:true});}
 if(INTG){try{(S.aid!=null||S.tab!=='aw'||document.getElementById('hx-page'))?W.BackButton.show():W.BackButton.hide()}catch(e){}}barFit()}
@@ -764,7 +767,7 @@ async function pinvCheck(){if(S.tab!=='rw'||!S.pinv)return;const m=$('#modal');i
 async function pinvR(v){const p=S.pinv;S.pinv=null;close_();if(!p)return;if(!v){try{await api('/api/referral/pending/decline','POST',{})}catch(e){}return}try{const j=await api('/api/referral/pending/accept','POST',{});if(j&&j.applied){if(typeof j.balance==='number')S.bal=j.balance;if(j.referral)applyMe({referral:j.referral});markRefd();saveC();toast(T4('تم تسجيل المُحيل','Inviter registered','Пригласивший зарегистрирован','Davetçi kaydedildi'))}else{toast(T4('تعذّر تسجيل المُحيل','Could not register the inviter','Не удалось зарегистрировать пригласившего','Davetçi kaydedilemedi'))}}catch(e){toast(errMsg(e))}render()}
 async function subRef(){const v=(($('#rin')||{}).value||'').trim();if(!/^\d{5,12}$/.test(v)){toast('أدخل رمزاً صحيحاً');return}if(v===String(uidOf())){toast('لا يمكن استخدام رمزك الخاص');return}
 try{const j=await api('/api/referral/apply','POST',{inviter_id:Number(v)});if(j.applied||j.referred){markRefd();if(typeof j.balance==='number')S.bal=j.balance;toast('تم تطبيق الرمز');try{applyMe(await api('/api/me','POST',{}))}catch(e){}render()}else toast('الرمز غير صالح أو سبق استخدامه')}catch(e){toast(errMsg(e))}}
-function go(t){S.tab=t;S.aid=null;S.nid=null;S.ad=null;render();if(t==='rw')pinvCheck();if(t==='tx')loadTx();if(t==='tp'){S.tpm='stars';loadPacks();loadTon()}if(t==='wl'){loadWcfg();loadWh();loadTx()}}
+function go(t){S.tab=t;S.aid=null;S.nid=null;S.ad=null;if(window.ADS&&/^(tk|am|an|aa)$/.test(t))window.ADS.enter(t);render();if(t==='rw')pinvCheck();if(t==='tx')loadTx();if(t==='tp'){S.tpm='stars';loadPacks();loadTon()}if(t==='wl'){loadWcfg();loadWh();loadTx()}}
 function sessModal(){if(document.getElementById('hxs'))return;var d=document.createElement('div');d.id='hxs';d.className='hxe';d.innerHTML='<div class="hxe-c"><div class="hxe-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 8.1v4.7"/><circle cx="12" cy="16" r=".95" fill="currentColor" stroke="none"/></svg></div>'+'<div class="hxe-t">'+T4('انتهت الجلسة','Session expired','Сессия истекла','Oturum süresi doldu')+'</div>'+'<div class="hxe-b">'+T4('أعد فتح التطبيق من البوت للمتابعة.','Reopen the app from the bot to continue.','Откройте приложение заново из бота, чтобы продолжить.','Devam etmek için uygulamayı bottan yeniden açın.')+'</div>'+'<button class="hxe-btn">'+T4('إغلاق التطبيق','Close the app','Закрыть приложение','Uygulamayı kapat')+'</button></div>';var host=document.getElementById('app')||document.body;host.appendChild(d);d.querySelector('.hxe-btn').addEventListener('click',function(e){e.stopPropagation();try{W.close()}catch(x){}})}
 function toast(m){if(document.getElementById('hxs'))return;const t=$('#toast');t.textContent=tr(m);t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
 function sheet(h){clearTimeout(close_.t);const m=$('#modal');m.classList.remove('out');$('#sheet').innerHTML=h;trDom($('#sheet'));m.classList.add('on')}
@@ -1813,4 +1816,309 @@ window.addEventListener("resize",later);
 })();
 </script>
 </body></html>
+<style id="adsCss">
+#app .adc{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:10px}
+#app .adc-i{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none;background:var(--sunk)}
+#app .adc-t{flex:1;min-width:0}
+#app .adc-t b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .adc-t small{display:block;color:var(--sub);font-size:11.5px;margin-top:3px}
+#app .adc-b{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+#app .adc-r{font-size:12px;font-weight:700;color:var(--bl);display:flex;align-items:center;gap:4px}
+#app .adc-go{padding:7px 14px;font-size:12.5px;border-radius:999px;min-height:0;line-height:1.2}
+#app .ads-empty{color:var(--sub);text-align:center;padding:40px 16px;font-size:13px}
+#app .ads-rule{background:var(--sunk);border-radius:14px;padding:11px 13px;font-size:12px;line-height:1.65;color:var(--sub);margin:10px 0 14px}
+#app .ads-bal{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;margin-bottom:12px}
+#app .ads-bal small{display:block;color:var(--sub);font-size:11.5px}
+#app .ads-bal b{font-size:22px;font-weight:800}
+#app .ads-bal b span{font-size:12px;color:var(--sub);font-weight:700}
+#app .ads-bal-b{display:flex;gap:8px}
+#app .ads-new{background:var(--bl);color:#fff;border:0;border-radius:999px;padding:10px 15px;font-size:12.5px;font-weight:700;font-family:inherit}
+#app .ads-chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
+#app .ads-chip{background:var(--card2);color:var(--txt);border:0;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600;font-family:inherit;white-space:nowrap}
+#app .ads-chip.on{background:var(--bl);color:#fff}
+#app .ads-st{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+#app .ads-st.a{background:rgba(27,201,104,.16);color:#1bc968}
+#app .ads-st.p{background:rgba(255,187,33,.16);color:#e2a200}
+#app .ads-st.r{background:rgba(253,48,55,.16);color:#fd3037}
+#app .ads-st.e{background:var(--sunk);color:var(--sub)}
+#app .ads-prog{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;margin:8px 0 4px}
+#app .ads-prog i{display:block;height:100%;border-radius:3px;background:var(--bl)}
+#app .ads-fld label{font-size:12px;color:var(--sub);display:block;margin:12px 0 6px;font-weight:600}
+#app .ads-fld input{width:100%;background:var(--card2);border:0;border-radius:14px;padding:13px 14px;font-size:14px;font-family:inherit;color:var(--txt);font-weight:600}
+#app .ads-fld input[dir=ltr]{text-align:right}
+#app .ads-up{display:flex;align-items:center;gap:10px}
+#app .ads-up-b{background:var(--card2);border:0;border-radius:14px;padding:12px 16px;font-size:13px;font-weight:700;font-family:inherit;color:var(--bl)}
+#app .ads-up-i{width:52px;height:52px;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#app .ads-up-i img{width:100%;height:100%;object-fit:cover}
+#app .ads-seg{display:flex;gap:6px;background:var(--card2);border-radius:999px;padding:4px;margin:4px 0 6px}
+#app .ads-seg button{flex:1;background:transparent;border:0;border-radius:999px;padding:10px;font-size:13px;font-weight:700;font-family:inherit;color:var(--sub)}
+#app .ads-seg button.on{background:var(--card);color:var(--txt)}
+#app .ads-price{display:flex;justify-content:space-between;align-items:center;background:var(--sunk);border-radius:14px;padding:12px 14px;margin:14px 0 6px;font-size:13px;font-weight:700}
+#app .ads-note{color:var(--sub);font-size:11.5px;line-height:1.6;margin:8px 2px 0}
+#app .ads-bn{overflow:hidden;position:relative;border-radius:20px;margin:0 0 14px;touch-action:pan-y}
+#app .ads-bn:empty{display:none}
+#app .ads-sl{width:100%;aspect-ratio:1344/504;background-size:cover;background-position:center;border-radius:20px;display:none}
+#app .ads-sl.on{display:block}
+#app .ads-sheet h3{font-size:16px;font-weight:800;margin:12px 0 6px;text-align:center}
+#app .ads-sheet .ads-big{width:96px;height:96px;border-radius:20px;object-fit:cover;margin:4px auto 0;display:block}
+#app .ads-meta{display:flex;justify-content:center;gap:14px;color:var(--sub);font-size:12px;margin-bottom:4px}
+#app .ads-pend{margin-bottom:10px}
+#app .ads-pend .ads-row{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+#app .ads-pend .ads-btns{display:flex;gap:8px}
+#app .ads-pend .ads-btns button{flex:1;border:0;border-radius:999px;padding:11px;font-size:13px;font-weight:700;font-family:inherit}
+#app .ads-ok{background:var(--bl);color:#fff}
+#app .ads-no{background:var(--sunk);color:var(--txt)}
+</style>
+<script>
+window.ADS=(function(){
+var A={feed:null,mine:null,pend:null,form:{kind:'task',stars:10,days:1,image:''},busy:false,started:null,timer:0,idx:0};
+function T(a,e){try{return T4(a,e,a,e)}catch(x){return a}}
+function fmtN(n){try{return fmt(n)}catch(x){return String(n)}}
+function api2(p,m,b){return api(p,m,b)}
+function dm(){try{return dia('','width="13" height="13"')}catch(x){return ''}}
+function money(n){return '<b>'+fmtN(n)+' <span>Stars</span></b>'}
+function imgOf(a){return a&&a.image?a.image:''}
+function esc2(s){try{return esc(s)}catch(x){return String(s==null?'':s)}}
+function back(){var ic='';try{ic=IC.back}catch(x){}return '<button class="back" data-c="go(\'acc\')">'+ic+'</button>'}
+function head(t){return '<div class="ttl"><h1>'+t+'</h1><span></span></div>'}
+
+function taskCard(t){
+  var im=imgOf(t);
+  return '<div class="card adc">'+
+    (im?'<img class="adc-i" src="'+im+'" alt="">':'<div class="adc-i"></div>')+
+    '<div class="adc-t"><b>'+esc2(t.title)+'</b><small>'+T('المتبقي','Remaining')+' '+t.left+' / '+t.total+'</small></div>'+
+    '<div class="adc-b"><span class="adc-r">'+dm()+' '+t.reward+'</span>'+
+    '<button class="btn adc-go" data-c="adsOpen('+t.id+')">'+T('ابدأ','Start')+'</button></div></div>';
+}
+
+function page(tab){
+  if(tab==='tk')return tasksPage();
+  if(tab==='am')return minePage();
+  if(tab==='an')return newPage();
+  if(tab==='aa')return adminPage();
+  return '';
+}
+function tasksPage(){
+  var ts=(A.feed&&A.feed.tasks)||[];
+  var h='<div class="view">'+head(T('المهام','Tasks'));
+  if(!A.feed)h+='<div class="ads-empty">'+T('جارٍ التحميل…','Loading…')+'</div>';
+  else if(!ts.length)h+='<div class="ads-empty">'+T('لا توجد مهام متاحة حالياً. عُد لاحقاً.','No tasks available right now. Check back later.')+'</div>';
+  else h+=ts.map(taskCard).join('');
+  return h+'<div style="height:90px"></div></div>';
+}
+function statusLbl(s){
+  if(s==='active')return '<span class="ads-st a">'+T('منشور','Live')+'</span>';
+  if(s==='pending')return '<span class="ads-st p">'+T('قيد المراجعة','In review')+'</span>';
+  if(s==='rejected')return '<span class="ads-st r">'+T('مرفوض','Rejected')+'</span>';
+  return '<span class="ads-st e">'+T('منتهي','Ended')+'</span>';
+}
+function minePage(){
+  var m=A.mine,ads=(m&&m.ads)||[],h='<div class="view">'+back()+head(T('إعلاناتي','My ads'));
+  h+='<div class="card ads-bal"><div><small>'+T('رصيد الإعلانات','Ads balance')+'</small>'+money((m&&m.balance)||0)+'</div>'+
+     '<div class="ads-bal-b"><button class="pill" data-c="adsTopup()">'+T('شحن','Top up')+'</button>'+
+     '<button class="ads-new" data-c="go(\'an\')">'+T('إعلان جديد','New ad')+'</button></div></div>';
+  h+='<div class="ads-chips">'+[['all',T('الكل','All')],['pending',T('قيد المراجعة','In review')],['active',T('منشورة','Live')],['ended',T('منتهية','Ended')]].map(function(c){return '<button class="ads-chip'+(A.filt===c[0]||(!A.filt&&c[0]==='all')?' on':'')+'" data-c="adsFilt(\''+c[0]+'\')">'+c[1]+'</button>'}).join('')+'</div>';
+  var list=ads.filter(function(a){var f=A.filt||'all';if(f==='all')return true;if(f==='ended')return a.status==='ended'||a.status==='rejected';return a.status===f});
+  if(m&&!ads.length)h+='<div class="ads-empty">'+T('ما عندك إعلانات بعد. أنشئ إعلانك الأول.','You have no ads yet. Create your first one.')+'</div>';
+  else if(m&&!list.length)h+='<div class="ads-empty">'+T('لا يوجد شيء في هذا القسم.','Nothing in this section.')+'</div>';
+  list.forEach(function(a){
+    var im=imgOf(a);
+    h+='<div class="card adc" style="display:block">'+
+       '<div class="ads-row" style="display:flex;gap:10px;align-items:center">'+
+       (im?'<img class="adc-i" src="'+im+'" alt="">':'<div class="adc-i"></div>')+
+       '<div class="adc-t"><b>'+esc2(a.title)+'</b><small>'+(a.kind==='banner'?T('بانر','Banner')+' · '+a.days+' '+T('يوم','days'):T('مهمة','Task')+' · '+a.stars+' Stars')+'</small></div>'+statusLbl(a.status)+'</div>';
+    if(a.kind==='task'&&a.status==='active')h+='<div class="ads-prog"><i style="width:'+Math.min(100,Math.round(100*a.users_done/Math.max(1,a.users_total)))+'%"></i></div><div class="adc-t"><small>'+a.users_done+' / '+a.users_total+' '+T('مستخدم','users')+'</small></div>';
+    if(a.kind==='banner'&&a.status==='active'&&a.ends_at)h+='<div class="adc-t"><small>'+T('ينتهي','Ends')+' '+new Date(a.ends_at).toLocaleString()+'</small></div>';
+    if(a.status==='rejected')h+='<div class="adc-t"><small>'+T('أُعيدت','Refunded')+' '+a.stars+' Stars '+T('إلى رصيد الإعلانات.','to your ads balance.')+(a.reason?' · '+esc2(a.reason):'')+'</small></div>';
+    h+='</div>';
+  });
+  return h+'<div style="height:90px"></div></div>';
+}
+function newPage(){
+  var f=A.form,h='<div class="view">'+back()+head(T('إنشاء إعلان','Create ad'));
+  h+='<div class="card ads-bal"><div><small>'+T('رصيد الإعلانات','Ads balance')+'</small>'+money((A.mine&&A.mine.balance)||0)+'</div>'+
+     '<button class="pill" data-c="adsTopup()">'+T('شحن','Top up')+'</button></div>';
+  h+='<div class="ads-seg"><button class="'+(f.kind==='task'?'on':'')+'" data-c="adsKind(\'task\')">'+T('مهمة','Task')+'</button><button class="'+(f.kind==='banner'?'on':'')+'" data-c="adsKind(\'banner\')">'+T('بانر','Banner')+'</button></div>';
+  h+='<div class="ads-fld"><label>'+T('عنوان الإعلان','Ad title')+'</label><input id="adsTitle" maxlength="90" value="'+esc2(f.title||'')+'" placeholder="'+T('مثال: انضم إلى قناتنا','e.g. Join our channel')+'">';
+  h+='<label>'+T('الرابط','Link')+'</label><input id="adsLink" dir="ltr" value="'+esc2(f.link||'')+'" placeholder="https://t.me/username">';
+  h+='<label>'+T('الصورة','Image')+'</label><div class="ads-up"><button class="ads-up-b" data-c="adsPick()">'+T('اختيار صورة','Choose image')+'</button><div class="ads-up-i">'+(f.image?'<img src="'+f.image+'" alt="">':'')+'</div></div>';
+  h+='<input type="file" id="adsFile" accept="image/*" style="display:none">';
+  if(f.kind==='task'){
+    h+='<label>'+T('عدد النجوم (10 وأعلى، بدون كسور)','Stars (10 or more, no fractions)')+'</label><input id="adsStars" type="number" min="10" step="10" value="'+(f.stars||10)+'">';
+    h+='<div class="ads-price"><span>'+T('يُعرض لـ','Shown to')+'</span><b>'+((f.stars||10)*10)+' '+T('مستخدم','users')+'</b></div>';
+    h+='<div class="ads-price"><span>'+T('التكلفة','Cost')+'</span>'+money(f.stars||10)+'</div>';
+    h+='<div class="ads-note">'+T('كل مستخدم يكمل المهمة يحصل على ماسة واحدة. يتوقف الإعلان تلقائياً عند اكتمال العدد. أضف @spotlight_awards_bot مشرفاً في قناتك ليتحقق البوت من الانضمام.','Each user who completes the task gets 1 diamond. The ad stops by itself when the count is reached. Add @spotlight_awards_bot as an admin in your channel so the bot can verify joins.')+'</div>';
+  } else {
+    h+='<label>'+T('عدد الأيام (1 - 30)','Days (1 - 30)')+'</label><input id="adsDays" type="number" min="1" max="30" value="'+(f.days||1)+'">';
+    h+='<div class="ads-price"><span>'+T('التكلفة (10 Stars لليوم)','Cost (10 Stars per day)')+'</span>'+money((f.days||1)*10)+'</div>';
+    h+='<div class="ads-note">'+T('البانر يظهر في الصفحة الرئيسية بدون مكافأة للمستخدم، ويُعرض بعد موافقة الإدارة.','The banner shows on the home page with no user reward, after admin approval.')+'</div>';
+  }
+  h+='</div>';
+  h+='<div class="ad-bar" style="margin-top:14px"><button class="btn" data-c="adsSend()">'+T('إرسال للموافقة','Send for approval')+'</button></div>';
+  return h+'<div style="height:90px"></div></div>';
+}
+function adminPage(){
+  var p=A.pend||[],h='<div class="view">'+back()+head(T('إعلانات بانتظار الموافقة','Ads awaiting approval'));
+  if(A.pend===null)h+='<div class="ads-empty">'+T('جارٍ التحميل…','Loading…')+'</div>';
+  else if(!p.length)h+='<div class="ads-empty">'+T('لا يوجد إعلانات بانتظار الموافقة.','No ads awaiting approval.')+'</div>';
+  p.forEach(function(a){
+    var im=imgOf(a);
+    h+='<div class="card ads-pend"><div class="ads-row">'+(im?'<img class="adc-i" src="'+im+'" alt="">':'<div class="adc-i"></div>')+
+       '<div class="adc-t"><b>'+esc2(a.title)+'</b><small>'+(a.kind==='banner'?T('بانر','Banner')+' · '+a.days+' '+T('يوم','days'):T('مهمة','Task')+' · '+a.users_total+' '+T('مستخدم','users'))+' · '+a.stars+' Stars</small>'+
+       '<small dir="ltr" style="color:var(--bl)">'+esc2(a.link)+'</small></div></div>'+
+       '<div class="ads-btns"><button class="ads-no" data-c="adsReject('+a.id+')">'+T('رفض','Reject')+'</button><button class="ads-ok" data-c="adsApprove('+a.id+')">'+T('نشر','Publish')+'</button></div>'+
+       '<div class="ads-note">'+T('الرفض يعيد النجوم إلى رصيد المعلن.','Rejecting refunds the Stars to the advertiser.')+'</div></div>';
+  });
+  return h+'<div style="height:90px"></div></div>';
+}
+
+function enter(tab){
+  if(tab==='tk'){api2('/api/ads/feed','GET').then(function(j){A.feed=j;try{render()}catch(e){}}).catch(function(){});}
+  if(tab==='am'||tab==='an'){api2('/api/ads/mine','GET').then(function(j){A.mine=j;try{render()}catch(e){}}).catch(function(){});}
+  if(tab==='aa'){api2('/api/admin/ads','GET').then(function(j){A.pend=j.pending||[];try{render()}catch(e){}}).catch(function(){A.pend=[];try{render()}catch(e){}});}
+}
+
+function openTask(id){
+  var t=((A.feed&&A.feed.tasks)||[]).filter(function(x){return x.id===id})[0];
+  if(!t)return;
+  var im=imgOf(t);
+  var h='<div class="ads-sheet">'+(im?'<img class="ads-big" src="'+im+'" alt="">':'')+
+    '<h3>'+esc2(t.title)+'</h3>'+
+    '<div class="ads-meta"><span>'+T('المكافأة','Reward')+' '+t.reward+' '+T('ماسة','diamond')+'</span><span>'+T('المتبقي','Left')+' '+t.left+'</span></div>'+
+    '<div class="ads-rule">'+T('افتح الرابط وابدأ المهمة، ثم ارجع إلى التطبيق. تُحسب المهمة بعد 5 ثوانٍ خارج التطبيق، ويتحقق البوت من انضمامك.','Open the link and start the task, then come back to the app. It counts after 5 seconds outside the app, and the bot verifies your join.')+'</div>'+
+    '<button class="btn" data-c="adsStart('+t.id+')">'+T('ابدأ المهمة','Start the task')+'</button></div>';
+  try{sheet(h)}catch(e){}
+}
+function startTask(id){
+  var t=((A.feed&&A.feed.tasks)||[]).filter(function(x){return x.id===id})[0];
+  if(!t)return;
+  try{close_()}catch(e){}
+  api2('/api/ads/'+id+'/start','POST',{}).catch(function(){});
+  A.started={id:id,at:Date.now()};
+  var u=t.link||'';
+  try{if(INTG&&W.openTelegramLink)W.openTelegramLink(u);else window.open(u,'_blank')}catch(e){try{window.open(u,'_blank')}catch(x){}}
+  toast(T('افتح المهمة ثم ارجع — تُحسب بعد 5 ثوانٍ','Open the task then come back — it counts after 5 seconds'));
+}
+function onReturn(){
+  if(!A.started)return;
+  var gone=Date.now()-A.started.at;
+  if(document.visibilityState!=='visible')return;
+  if(gone<5000)return;
+  var id=A.started.id;A.started=null;
+  api2('/api/ads/'+id+'/complete','POST',{}).then(function(j){
+    if(j&&j.ok){toast('+'+j.diamonds+' '+T('ماسة','diamond'));try{if(typeof j.balance==='number'){S.bal=j.balance;}}catch(e){}}
+    enter('tk');try{render()}catch(e){}
+  }).catch(function(e){
+    var m=(e&&e.message)||'';
+    if(m==='join_required')toast(T('لم يتحقق البوت من انضمامك. انضم للقناة ثم أعد المحاولة.','The bot could not verify your join. Join the channel and try again.'));
+    else if(m==='verify_unavailable')toast(T('تعذّر التحقق الآن، حاول بعد قليل.','Verification is unavailable right now, try again shortly.'));
+    else if(m==='too_fast')toast(T('ابقَ خارج التطبيق 5 ثوانٍ على الأقل.','Stay outside the app for at least 5 seconds.'));
+    else toast(T('لم تُحسب المهمة.','The task was not counted.'));
+  });
+}
+function setFilt(f){A.filt=f;try{render()}catch(e){}}
+function setKind(k){A.form.kind=k;readForm();try{render()}catch(e){}}
+function readForm(){
+  var t=document.getElementById('adsTitle'),l=document.getElementById('adsLink'),
+      s=document.getElementById('adsStars'),d=document.getElementById('adsDays');
+  if(t)A.form.title=t.value; if(l)A.form.link=l.value;
+  if(s)A.form.stars=Math.max(10,Math.round((Number(s.value)||10)/10)*10);
+  if(d)A.form.days=Math.min(30,Math.max(1,Math.round(Number(d.value)||1)));
+}
+function pick(){var f=document.getElementById('adsFile');if(f)f.click()}
+function onFile(ev){
+  var file=ev.target.files&&ev.target.files[0];if(!file)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var maxW=1344,maxH=504,w=im.width,h=im.height;
+      var sc=Math.min(1,maxW/w,maxH/h);w=Math.round(w*sc);h=Math.round(h*sc);
+      var c=document.createElement('canvas');c.width=w;c.height=h;
+      c.getContext('2d').drawImage(im,0,0,w,h);
+      var q=0.82,url=c.toDataURL('image/jpeg',q);
+      while(url.length>380000&&q>0.4){q-=0.12;url=c.toDataURL('image/jpeg',q)}
+      A.form.image=url;try{render()}catch(e){}
+    };
+    im.src=r.result;
+  };
+  r.readAsDataURL(file);
+}
+function send(){
+  readForm();
+  var f=A.form;
+  if(!f.title||f.title.trim().length<3){toast(T('اكتب عنواناً للإعلان','Write an ad title'));return}
+  if(!/^https?:\/\/t\.me\/[A-Za-z0-9_]{4,64}\/?$/.test((f.link||'').trim())){toast(T('الرابط يجب أن يكون رابط قناة أو مجموعة تيليجرام','The link must be a Telegram channel or group link'));return}
+  if(f.kind==='task'&&(!f.stars||f.stars<10||f.stars%10)){toast(T('أقل عدد 10 نجوم، بمضاعفات 10','Minimum 10 Stars, in steps of 10'));return}
+  if(f.kind==='banner'&&(!f.days||f.days<1||f.days>30)){toast(T('عدد الأيام من 1 إلى 30','Days must be 1 to 30'));return}
+  if(A.busy)return;A.busy=true;
+  api2('/api/ads','POST',{kind:f.kind,title:f.title.trim(),link:f.link.trim(),image:f.image||'',stars:f.stars,days:f.days}).then(function(j){
+    A.busy=false;
+    toast(T('أُرسل الإعلان للمراجعة','Ad sent for review'));
+    A.form={kind:'task',stars:10,days:1,image:''};
+    if(A.mine&&typeof j.balance==='number')A.mine.balance=j.balance;
+    try{go('am')}catch(e){}
+  }).catch(function(e){
+    A.busy=false;
+    var m=(e&&e.message)||'';
+    if(m==='no_balance')toast(T('رصيد الإعلانات لا يكفي. اشحن أولاً.','Not enough ads balance. Top up first.'));
+    else if(m==='bad_link')toast(T('الرابط غير صالح','Invalid link'));
+    else toast(T('تعذّر إنشاء الإعلان','Could not create the ad'));
+  });
+}
+function topup(){
+  var v=prompt(T('كم نجمة تريد أن تشحن؟ (10 أو أكثر)','How many Stars do you want to top up? (10 or more)'),'100');
+  if(v===null)return;
+  var n=Math.round(Number(v));
+  if(!n||n<10){toast(T('أقل عدد 10 نجوم','Minimum 10 Stars'));return}
+  api2('/api/ads/topup','POST',{stars:n}).then(function(j){
+    if(j&&j.invoice_link){try{if(INTG&&W.openInvoice)W.openInvoice(j.invoice_link);else window.open(j.invoice_link,'_blank')}catch(e){try{window.open(j.invoice_link,'_blank')}catch(x){}}}
+  }).catch(function(){toast(T('تعذّر إنشاء الفاتورة','Could not create the invoice'))});
+}
+function approve(id){
+  api2('/api/admin/ads/'+id+'/approve','POST',{}).then(function(){toast(T('تم النشر','Published'));enter('aa');try{render()}catch(e){}}).catch(function(){toast(T('تعذّر النشر','Could not publish'))});
+}
+function reject(id){
+  api2('/api/admin/ads/'+id+'/reject','POST',{reason:''}).then(function(){toast(T('تم الرفض وإعادة الرصيد','Rejected and refunded'));enter('aa');try{render()}catch(e){}}).catch(function(){toast(T('تعذّر الرفض','Could not reject'))});
+}
+function balLbl(){
+  if(!A.mine)return '';
+  return fmtN(A.mine.balance||0)+' Stars';
+}
+function afterRender(){
+  var f=document.getElementById('adsFile');
+  if(f&&!f.__b){f.__b=1;f.addEventListener('change',onFile)}
+  banner();
+}
+function banner(){
+  var el=document.getElementById('adsBn');
+  if(!el)return;
+  var bs=(A.feed&&A.feed.banners)||[];
+  if(!bs.length){el.innerHTML='';el.style.display='none';return}
+  if(el.__n===bs.length&&el.querySelector('.ads-sl')){return}
+  el.__n=bs.length;el.style.display='';
+  el.innerHTML=bs.map(function(b,i){return '<div class="ads-sl'+(i===0?' on':'')+'" data-i="'+i+'" data-u="'+esc2(b.link)+'" style="background-image:url('+(b.image||'')+')"></div>'}).join('');
+  var idx=0,slides=[].slice.call(el.querySelectorAll('.ads-sl'));
+  function show(n){idx=(n+slides.length)%slides.length;slides.forEach(function(s,i){s.classList.toggle('on',i===idx)})}
+  function tick(){clearTimeout(A.timer);A.timer=setTimeout(function(){show(idx+1);tick()},2000)}
+  el.onclick=function(ev){var s=ev.target.closest('.ads-sl');if(!s)return;var u=s.getAttribute('data-u');try{if(INTG&&W.openTelegramLink)W.openTelegramLink(u);else window.open(u,'_blank')}catch(e){}};
+  var sx=0;
+  el.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;clearTimeout(A.timer)},{passive:true});
+  el.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>30){show(idx+(dx<0?1:-1))}tick()},{passive:true});
+  el.addEventListener('pointerdown',function(){clearTimeout(A.timer)});
+  el.addEventListener('pointerup',function(){tick()});
+  tick();
+}
+function boot(){
+  api2('/api/ads/feed','GET').then(function(j){A.feed=j;afterRender()}).catch(function(){});
+  api2('/api/ads/mine','GET').then(function(j){A.mine=j;try{render()}catch(e){}}).catch(function(){});
+}
+document.addEventListener('visibilitychange',onReturn);
+window.addEventListener('focus',onReturn);
+return {page:page,enter:enter,openTask:openTask,start:startTask,filt:setFilt,kind:setKind,pick:pick,send:send,topup:topup,approve:approve,reject:reject,balLbl:balLbl,afterRender:afterRender,boot:boot,_A:A};
+})();
+Object.assign(window,{adsOpen:window.ADS.openTask,adsStart:window.ADS.start,adsFilt:window.ADS.filt,adsKind:window.ADS.kind,adsPick:window.ADS.pick,adsSend:window.ADS.send,adsTopup:window.ADS.topup,adsApprove:window.ADS.approve,adsReject:window.ADS.reject});
+try{Object.assign(FN,{adsOpen:window.ADS.openTask,adsStart:window.ADS.start,adsFilt:window.ADS.filt,adsKind:window.ADS.kind,adsPick:window.ADS.pick,adsSend:window.ADS.send,adsTopup:window.ADS.topup,adsApprove:window.ADS.approve,adsReject:window.ADS.reject,go:window.go});}catch(e){}
+</script>
+
 </body></html>
