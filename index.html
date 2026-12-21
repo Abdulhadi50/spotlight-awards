@@ -1817,302 +1817,247 @@ window.addEventListener("resize",later);
 </script>
 </body></html>
 <style id="adsCss">
-#app .ads-row{display:flex;align-items:center;gap:12px}
-#app .ads-thumb{width:54px;height:54px;border-radius:14px;object-fit:cover;flex:none;background:var(--line)}
-#app .ads-thumb.ph{display:flex;align-items:center;justify-content:center;color:var(--sub)}
-#app .ads-t{flex:1;min-width:0}
-#app .ads-t b{display:block;font-size:14px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#app .ads-t small{display:block;color:var(--sub);font-size:12px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#app .ads-t small svg{display:inline-block;vertical-align:-2px;flex:none}
-#app .ads-card{margin-bottom:10px}
-#app .ads-btns{display:flex;gap:8px;margin-top:10px}
-#app .ads-btns .btn{flex:1;font-size:14px;padding:13px;border-radius:22px;margin:0}
-#app .ads-bal{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-#app .ads-bal small{display:block;color:var(--sub);font-size:12px;margin-bottom:4px}
-#app .ads-bal b{font-size:24px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:6px}
-#app .ads-chip{background:var(--card);color:var(--sub);border:0;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:700;font-family:inherit;white-space:nowrap}
-#app .ads-chip.on{background:var(--bl);color:#fff}
-#app .ads-chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding:2px 0}
-#app .ads-st{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:14px;white-space:nowrap}
-#app .ads-st.a{background:rgba(27,201,104,.14);color:#12a457}
-#app .ads-st.p{background:rgba(255,187,33,.18);color:#c98a00}
-#app .ads-st.r{background:rgba(253,48,55,.14);color:#e02730}
-#app .ads-st.e{background:var(--line);color:var(--sub)}
-#app .ads-prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+#app .ads-lot{width:132px;height:132px;margin:0 auto}
+#app .ads-lot svg{width:100%;height:100%;display:block}
+#app .ads-prog{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;margin:0}
+#app .ads-fseg i{font-size:12.5px;padding:12px 2px;white-space:nowrap}
 #app .ads-prog i{display:block;height:100%;border-radius:3px;background:var(--bl)}
-#app .ads-fld label{display:block;font-size:12.5px;color:var(--sub);font-weight:600;margin:14px 2px 7px}
-#app .ads-fld input{width:100%;box-sizing:border-box;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:14px;font-family:inherit;font-weight:600}
-#app .ads-fld input[dir=ltr]{text-align:right}
-#app .ads-step{display:flex;align-items:center;gap:8px}
-#app .ads-step input{flex:1;text-align:center}
-#app .ads-step button{width:46px;height:46px;flex:none;border:1px solid var(--line);background:var(--card);color:var(--bl);border-radius:16px;font-size:20px;font-weight:700;font-family:inherit;line-height:1}
-#app .ads-up{display:flex;align-items:center;gap:10px}
-#app .ads-up img{width:52px;height:52px;border-radius:14px;object-fit:cover}
-#app .ads-up button{flex:1;margin:0}
-#app .ads-info{background:var(--card);border-radius:18px;padding:12px 14px;margin-top:12px;display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--tx)}
-#app .ads-info span{color:var(--sub);font-weight:600}
-#app .ads-note{color:var(--sub);font-size:12px;line-height:1.7;margin:10px 2px 0}
-#app .ads-empty{text-align:center;color:var(--sub);padding:30px 12px;font-size:14px}
-#app .ads-empty #adsEmptyL{width:150px;height:150px;margin:0 auto 6px}
-#app .ads-bn{overflow:hidden;position:relative;border-radius:20px;margin:0 0 14px;touch-action:pan-y}
-#app .ads-bn:empty{display:none}
-#app .ads-sl{width:100%;aspect-ratio:1344/504;background-size:cover;background-position:center;border-radius:20px;display:none}
-#app .ads-sl.on{display:block}
-#app .ads-sheet h3{font-size:16px;font-weight:800;margin:12px 0 8px;text-align:center;color:var(--tx)}
-#app .ads-sheet .ads-big{width:92px;height:92px;border-radius:20px;object-fit:cover;margin:0 auto;display:block}
-#app .ads-meta{display:flex;justify-content:center;gap:14px;color:var(--sub);font-size:12.5px;margin-bottom:10px}
-#app .ads-rule{background:var(--card);border-radius:16px;padding:12px 14px;font-size:12.5px;line-height:1.7;color:var(--sub);margin:0 0 14px}
+#app .ads-bimg{display:block;width:100%;height:auto;border-radius:22px}
+#app .ads-th{width:46px;height:46px;border-radius:14px;object-fit:cover;display:block;background:var(--sunk);flex:none}
+#app .ads-note{color:var(--sub);font-size:12.5px;line-height:1.75;padding:10px 4px 0}
+#app .ads-sum{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;font-size:14px;font-weight:700;color:var(--tx)}
+#app .ads-sum+.ads-sum{border-top:1px solid var(--sunk)}
+#app .ads-sum span:last-child{display:flex;align-items:center;gap:4px;direction:ltr}
+#app .ads-sub{color:var(--sub);font-size:12.5px;line-height:1.7;padding:0 4px 8px}
 </style>
 <script>
 window.ADS=(function(){
-var A={feed:null,mine:null,pend:null,form:{kind:'task',diamonds:100,days:1,image:''},filt:'all',busy:false,started:null,timer:0};
-function T(a,e){return (String(document.documentElement.lang||'ar').slice(0,2)==='en')?e:a}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function dm(sz){sz=sz||15;return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" style="vertical-align:-2px"><path d="M12 2.5l6.2 7.2L12 21.5 5.8 9.7z" fill="#1d9bf0"/></svg>'}
+var API='https://spotlight-awards-api.starlimitedcom.workers.dev';
+var A={tab:'am',feed:null,mine:null,pend:null,filt:'all',busy:false,form:{kind:'task',title:'',link:'',diamonds:100,days:1,image:''},timer:0,started:null};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
+function lang(){try{var l=document.getElementById('app').getAttribute('data-l');if(l)return l}catch(e){}try{var l2=document.documentElement.lang;if(l2)return String(l2).slice(0,2)}catch(e){}return 'ar'}
+function T(a,e,r,t){var l=lang();if(l==='ru')return r||e;if(l==='tr')return t||e;if(l==='en')return e;return a}
+function num(n){return (Number(n)||0).toLocaleString('en')}
+var _ds='';
+function dsrc(){if(_ds)return _ds;try{var e=document.querySelector('#app img.dm');if(e&&e.src)_ds=e.src}catch(x){}return _ds}
+function dm(z){var s=dsrc();return s?'<img class="dm" src="'+s+'" alt="" width="'+z+'" height="'+z+'">':''}
+function appBal(){try{var f=document.getElementById('fbal');if(!f)return null;var m=(f.textContent||'').replace(/[^\d]/g,'');return m?Number(m):null}catch(e){return null}}
+function bal(){if(A.mine&&typeof A.mine.balance==='number')return A.mine.balance;var b=appBal();return b==null?0:b}
+function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},2400)}
+function api(p,m,b){var id='';try{id=window.Telegram.WebApp.initData||''}catch(e){}
+ return fetch(API+p,{method:m||'GET',headers:Object.assign({'Authorization':'tma '+id},b?{'Content-Type':'application/json'}:{}),body:b?JSON.stringify(b):undefined}).then(function(r){return r.text().then(function(tx){var j=null;try{j=JSON.parse(tx)}catch(e){}if(!r.ok){var er=new Error((j&&j.error)||('http_'+r.status));er.status=r.status;throw er}return j})})}
 function dt(v){if(v===null||v===undefined||v==='')return null;if(typeof v==='number'||/^\d+(\.\d+)?$/.test(String(v))){var n=Number(v);if(n<1e11)n*=1000;return new Date(n)}var d=new Date(v);return isNaN(d.getTime())?null:d}
-function num(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
-function api(p,m,b){
- var id='';try{id=window.Telegram.WebApp.initData||''}catch(e){}
- return fetch('https://spotlight-awards-api.starlimitedcom.workers.dev'+p,{method:m||'GET',headers:Object.assign({'Authorization':'tma '+id},b?{'Content-Type':'application/json'}:{}),body:b?JSON.stringify(b):undefined}).then(function(r){return r.text().then(function(tx){var j=null;try{j=JSON.parse(tx)}catch(e){}if(!r.ok){var er=new Error((j&&j.error)||('http_'+r.status));er.status=r.status;throw er}return j})})}
-function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},2200)}
-function sheet(h){var m=document.getElementById('modal'),s=document.getElementById('sheet');if(!m||!s)return;s.innerHTML=h;m.classList.add('on')}
-function close_(){var m=document.getElementById('modal');if(m)m.classList.remove('on')}
-function nav(t){try{var host=document.getElementById('app')||document.body;var d=document.createElement('div');d.setAttribute('data-c',"go('"+t+"')");d.style.display='none';host.appendChild(d);d.click();d.remove()}catch(e){}}
-function bbSync(){try{var a=(window.Telegram&&window.Telegram.WebApp)||null;if(!a||!a.BackButton)return;var t=A._tab||'tk';if(t==='tk')a.BackButton.hide();else a.BackButton.show()}catch(e){}}
-function refresh(){var v=document.getElementById('views');if(!v)return;try{v.innerHTML=page(A._tab||'tk');afterRender();bbSync()}catch(e){}}
+function fdt(v){var d=dt(v);if(!d)return '';try{return d.toLocaleDateString(({ar:'ar',en:'en',ru:'ru',tr:'tr'})[lang()]||'en',{day:'numeric',month:'long'})}catch(e){return ''}}
+function host(u){try{return String(new URL(u).hostname).replace(/^www\./,'')}catch(e){return String(u||'').slice(0,40)}}
+function isTg(u){return /^https?:\/\/t\.me\/[A-Za-z0-9_]{4,64}\/?$/.test(String(u||'').trim())}
+function okUrl(u){var t=String(u||'').trim();if(!/^https?:\/\//i.test(t))return false;try{var x=new URL(t);return !!x.hostname&&x.hostname.indexOf('.')>0}catch(e){return false}}
 
+function myPage(){try{var e=document.querySelector('#views [data-ads]');return e?e.getAttribute('data-ads'):''}catch(x){return ''}}
+function myBack(){var t=myPage();if(!t)return false;if(t==='an'){navTo('am');return true}navTo('acc');return true}
+function patchBack(){try{var WV=window.Telegram&&window.Telegram.WebView;if(!WV||WV.__adsBack)return;
+ var hit=function(t){return /^(back_button_clicked|backButtonClicked)$/.test(String(t||''))};
+ var origR=WV.receiveEvent;
+ WV.receiveEvent=function(type,data){try{if(hit(type)&&myPage()){myBack();return}}catch(e){}return origR.apply(this,arguments)};
+ if(typeof window.callEventCallbacks==='function'&&!window.__adsCEC){
+  var origG=window.callEventCallbacks;
+  window.callEventCallbacks=function(type,cb){try{if(hit(type)&&myPage()){myBack();return}}catch(e){}return origG.apply(this,arguments)};
+  window.__adsCEC=1}
+ var origC=WV.callEventCallbacks;
+ WV.callEventCallbacks=function(type,cb){try{if(hit(type)&&myPage()){myBack();return}}catch(e){}return origC.apply(this,arguments)};
+ WV.__adsBack=1}catch(e){}}
+patchBack();
+function bbSync(){try{var a=(window.Telegram&&window.Telegram.WebApp)||null;if(!a||!a.BackButton)return;if((A.tab||'tk')==='tk')a.BackButton.hide();else a.BackButton.show()}catch(e){}}
 function head(t){return '<div class="ttl"><h1>'+t+'</h1><span></span></div>'}
-function card(inner,style){return '<div class="card ads-card"'+(style?' style="'+style+'"':'')+'>'+inner+'</div>'}
-function statusChip(s){
- if(s==='active')return '<span class="ads-st a">'+T('منشور','Live')+'</span>';
- if(s==='pending')return '<span class="ads-st p">'+T('قيد المراجعة','In review')+'</span>';
- if(s==='rejected')return '<span class="ads-st r">'+T('مرفوض','Rejected')+'</span>';
- return '<span class="ads-st e">'+T('منتهي','Ended')+'</span>';
-}
+function vw(tab,inner){return '<div class="view" data-ads="'+tab+'">'+inner+'</div>'}
+function stChip(s){var c=s==='active'?'var(--green)':(s==='pending'?'var(--amber)':(s==='rejected'?'var(--red)':'var(--muted)'));
+ var t=s==='active'?T('منشورة','Live','Опубликовано','Yayında'):(s==='pending'?T('قيد المراجعة','In review','На проверке','İncelemede'):(s==='rejected'?T('مرفوضة','Rejected','Отклонено','Reddedildi'):T('منتهية','Ended','Завершено','Sona erdi')));
+ return '<div class="v" style="color:'+c+'">'+t+'</div>'}
 
-function page(tab){
- if(tab==='tk')return tasksPage();
- if(tab==='am')return minePage();
- if(tab==='an')return newPage();
- if(tab==='aa')return adminPage();
- return '';
+function bannerSlot(list){
+ if(!list||!list.length)return '';
+ return list.map(function(b){return '<div class="card" style="padding:0" data-adsc="adsOpen(\''+esc(b.link)+'\')"><img class="ads-bimg" src="'+esc(b.image||'')+'" alt=""></div>'}).join('');
 }
 function tasksPage(){
- var ts=(A.feed&&A.feed.tasks)||[];
- var h='<div class="view">'+head(T('المهام','Tasks'));
- if(!A.feed){h+='<div class="ads-empty">'+T('جارٍ التحميل…','Loading…')+'</div>';return h+'</div>'}
- if(!ts.length){
-  h+='<div class="ads-empty"><div id="adsEmptyL"></div><div>'+T('لا توجد مهام متاحة حالياً','No tasks available right now')+'</div></div>';
-  return h+'</div>';
+ var f=A.feed,tasks=(f&&f.tasks)||[],bans=(f&&f.banners)||[];
+ var h='<div class="view">'+head(T('المهام','Tasks','Задания','Görevler'));
+ h+=bannerSlot(bans);
+ if(!f){h+='<div class="card"><div class="li"><div class="t">'+T('جارٍ التحميل…','Loading…','Загрузка…','Yükleniyor…')+'</div></div></div>'}
+ else if(!tasks.length){h+='<div class="card" style="padding:26px 16px 30px"><div class="ads-lot" id="adsLot"></div><p style="text-align:center;color:var(--sub);font-size:14px;margin:12px 0 0">'+T('لا توجد مهام متاحة حالياً','No tasks available right now','Сейчас нет доступных заданий','Şu anda görev yok')+'</p></div>'}
+ else{
+  h+=tasks.map(function(t){
+   var th=t.image?'<img class="ads-th" src="'+esc(t.image)+'" alt="">':'<div class="si" style="background:var(--bl-2)">📣</div>';
+   return '<div class="card"><div class="li">'+th+'<div class="t">'+esc(t.title)+'<small>'+T('المتبقي','Left','Осталось','Kalan')+' '+num(t.left)+' / '+num(t.total)+' · 1 '+T('ماسة','diamond','алмаз','elmas')+'</small></div></div>'+
+    '<div style="padding:0 16px 14px"><button class="btn" data-adsc="adsStart('+t.id+')">'+T('ابدأ المهمة','Start task','Начать задание','Görevi başlat')+'</button></div></div>';
+  }).join('');
  }
- h+=ts.map(function(t){
-  var im=t.image?'<img class="ads-thumb" src="'+t.image+'" alt="">':'<div class="ads-thumb ph">'+dm(22)+'</div>';
-  return card('<div class="ads-row">'+im+'<div class="ads-t"><b>'+esc(t.title)+'</b><small>'+T('المتبقي','Remaining')+' '+t.left+' / '+t.total+' · '+t.reward+' '+T('ماسة','diamond')+'</small></div></div>'+
-   '<div class="ads-btns"><button class="btn" data-c="adsOpen('+t.id+')">'+T('ابدأ','Start')+'</button></div>');
- }).join('');
- return h+'<div style="height:96px"></div></div>';
+ return h+'<div style="height:90px"></div></div>';
+}
+function adCard(a){
+ var isB=a.kind==='banner';
+ var th=isB?(a.image?'<img class="ads-th" src="'+esc(a.image)+'" alt="">':'<div class="si" style="background:var(--bl-2)">🖼️</div>'):'<div class="si" style="background:var(--bl-2)">📣</div>';
+ var sub=isB?'':(num(a.users_done||0)+' / '+num(a.users_total||0)+' '+T('مستخدم','users','польз.','kullanıcı'));
+ var h='<div class="card">';
+ if(isB&&a.image)h+='<div data-adsc="adsOpen(\''+esc(a.link)+'\')"><img class="ads-bimg" src="'+esc(a.image)+'" alt=""></div>';
+ h+='<div class="li">'+(isB?'':'<div class="si" style="background:var(--bl-2)">📣</div>')+'<div class="t">'+(isB?'':esc(a.title))+'<small>'+sub+'</small></div>'+stChip(a.status)+'</div>';
+ if(!isB&&a.status==='active'&&a.users_total)h+='<div style="padding:0 16px 12px"><div class="ads-prog"><i style="width:'+Math.min(100,Math.round(100*(a.users_done||0)/Math.max(1,a.users_total)))+'%"></i></div></div>';
+ if(a.status==='rejected'&&a.diamonds)h+='<div class="li"><div class="t"><small>'+T('أُعيدت','Refunded','Возвращено','İade edildi')+' '+num(a.diamonds)+' '+T('ماسة إلى رصيدك','diamonds to your balance','алмазов на баланс','elmas bakiyenize')+'</small></div></div>';
+ h+='</div>';
+ return h;
 }
 function minePage(){
- var m=A.mine,ads=(m&&m.ads)||[],bal=m?m.balance:0;
- var h='<div class="view">'+head(T('إعلاناتي','My ads'));
- h+=card('<div class="ads-bal"><div><small>'+T('رصيدك','Your balance')+'</small><b>'+num(bal)+' '+dm(16)+'</b></div>'+
-   '<button class="btn" style="width:auto;margin:0;padding:12px 18px;font-size:14px;border-radius:22px" data-c="adsNew()">'+T('إعلان جديد','New ad')+'</button></div>');
- h+='<div class="ads-chips">'+[['all',T('الكل','All')],['pending',T('قيد المراجعة','In review')],['active',T('منشورة','Live')],['ended',T('منتهية','Ended')]].map(function(c){return '<button class="ads-chip'+(A.filt===c[0]?' on':'')+'" data-c="adsFilt(\''+c[0]+'\')">'+c[1]+'</button>'}).join('')+'</div>';
+ var m=A.mine,ads=(m&&m.ads)||[];
+ var h='<div class="view">'+head(T('إعلاناتي','My ads','Моя реклама','Reklamlarım'));
+ h+='<div class="card"><div class="acc"><small>'+T('الرصيد','Balance','Баланс','Bakiye')+'</small><div class="n">'+num(bal())+' '+dm(36)+'</div>'+
+    '<div class="rbtns"><button class="btn" data-adsc="adsNew()">'+T('إعلان جديد','New ad','Новая реклама','Yeni reklam')+'</button></div></div></div>';
+ h+='<div class="wseg ads-fseg">'+[['all',T('الكل','All','Все','Tümü')],['pending',T('مراجعة','In review','Проверка','İnceleme')],['active',T('منشورة','Live','Опубликовано','Yayında')],['ended',T('منتهية','Ended','Завершено','Sona erdi')]].map(function(c){return '<i class="'+(A.filt===c[0]?'on':'')+'" data-adsc="adsFilt(\''+c[0]+'\')">'+c[1]+'</i>'}).join('')+'</div>';
  var list=ads.filter(function(a){var f=A.filt;if(f==='all')return true;if(f==='ended')return a.status==='ended'||a.status==='rejected';return a.status===f});
- if(m&&!ads.length)h+='<div class="ads-empty">'+T('ما عندك إعلانات بعد','You have no ads yet')+'</div>';
- else if(m&&!list.length)h+='<div class="ads-empty">'+T('لا يوجد شيء في هذا القسم','Nothing in this section')+'</div>';
- list.forEach(function(a){
-  var im=a.image?'<img class="ads-thumb" src="'+a.image+'" alt="">':'<div class="ads-thumb ph">'+dm(22)+'</div>';
-  var sub=(a.kind==='banner'?(T('بانر','Banner')+' · '+a.days+' '+T('يوم','days')+' · '+a.diamonds+' '+dm(12)):(T('مهمة','Task')+' · '+(a.users_total||Math.floor((a.diamonds||0)/2))+' '+T('مستخدم','users')));
-  var h2='<div class="ads-row">'+im+'<div class="ads-t"><b>'+esc(a.title)+'</b><small>'+sub+'</small></div>'+statusChip(a.status)+'</div>';
-  if(a.kind==='task'&&a.status==='active')h2+='<div class="ads-prog"><i style="width:'+Math.min(100,Math.round(100*a.users_done/Math.max(1,(a.users_total||Math.floor((a.diamonds||0)/2)))))+'%"></i></div><div class="ads-t"><small>'+a.users_done+' / '+(a.users_total||Math.floor((a.diamonds||0)/2))+' '+T('مستخدم','users')+'</small></div>';
-  var de=dt(a.ends_at);if(a.kind==='banner'&&a.status==='active'&&de)h2+='<div class="ads-t" style="margin-top:8px"><small>'+T('ينتهي','Ends')+' '+de.toLocaleString()+'</small></div>';
-  if(a.status==='rejected')h2+='<div class="ads-t" style="margin-top:8px"><small>'+T('أُعيدت','Refunded')+' '+a.diamonds+' '+dm(12)+' '+T('إلى رصيدك','to your balance')+(a.reason?' · '+esc(a.reason):'')+'</small></div>';
-  return h2;
- });
- h+=list.map(function(a){var im=a.image?'<img class="ads-thumb" src="'+a.image+'" alt="">':'<div class="ads-thumb ph">'+dm(22)+'</div>';
-  var sub=(a.kind==='banner'?(T('بانر','Banner')+' · '+a.days+' '+T('يوم','days')+' · '+a.diamonds+' '+dm(12)):(T('مهمة','Task')+' · '+(a.users_total||Math.floor((a.diamonds||0)/2))+' '+T('مستخدم','users')));
-  var inner='<div class="ads-row">'+im+'<div class="ads-t"><b>'+esc(a.title)+'</b><small>'+sub+'</small></div>'+statusChip(a.status)+'</div>';
-  if(a.kind==='task'&&a.status==='active')inner+='<div class="ads-prog"><i style="width:'+Math.min(100,Math.round(100*a.users_done/Math.max(1,(a.users_total||Math.floor((a.diamonds||0)/2)))))+'%"></i></div><div class="ads-t"><small>'+a.users_done+' / '+(a.users_total||Math.floor((a.diamonds||0)/2))+' '+T('مستخدم','users')+'</small></div>';
-  var de2=dt(a.ends_at);if(a.kind==='banner'&&a.status==='active'&&de2)inner+='<div class="ads-t" style="margin-top:8px"><small>'+T('ينتهي','Ends')+' '+de2.toLocaleString()+'</small></div>';
-  if(a.status==='rejected')inner+='<div class="ads-t" style="margin-top:8px"><small>'+T('أُعيدت','Refunded')+' '+a.diamonds+' '+dm(12)+' '+T('إلى رصيدك','to your balance')+(a.reason?' · '+esc(a.reason):'')+'</small></div>';
-  return card(inner);
- }).join('');
- return h+'<div style="height:96px"></div></div>';
+ if(!m)h+='<div class="card"><div class="li"><div class="t">'+T('جارٍ التحميل…','Loading…','Загрузка…','Yükleniyor…')+'</div></div></div>';
+ else if(!list.length)h+='<div class="card"><div class="li"><div class="t" style="color:var(--sub)">'+(ads.length?T('لا يوجد إعلان بهذه الحالة','Nothing in this filter','Нет рекламы в этом фильтре','Bu filtrede reklam yok'):T('ما عندك إعلانات بعد','You have no ads yet','У вас пока нет рекламы','Henüz reklamınız yok'))+'</div></div></div>';
+ else h+=list.map(adCard).join('');
+ return h+'<div style="height:90px"></div></div>';
+}
+function summary(){
+ var f=A.form,rows='';
+ if(f.kind==='banner'){
+  var cost=f.days*50;
+  rows+='<div class="ads-sum"><span>'+T('السعر اليومي','Per day','В день','Günlük')+'</span><span>50 '+dm(15)+'</span></div>';
+  rows+='<div class="ads-sum"><span>'+T('المدة','Duration','Срок','Süre')+'</span><span>'+f.days+' '+T('يوم','days','дн.','gün')+'</span></div>';
+  rows+='<div class="ads-sum"><span>'+T('الإجمالي','Total','Итого','Toplam')+'</span><span>'+num(cost)+' '+dm(15)+'</span></div>';
+ }else{
+  rows+='<div class="ads-sum"><span>'+T('يظهر لـ','Shown to','Показ для','Gösterim')+'</span><span>'+num(f.diamonds/2)+' '+T('مستخدم','users','польз.','kullanıcı')+'</span></div>';
+  rows+='<div class="ads-sum"><span>'+T('التكلفة','Cost','Стоимость','Maliyet')+'</span><span>'+num(f.diamonds)+' '+dm(15)+'</span></div>';
+ }
+ return rows;
+}
+function stepper(v){
+ return '<div class="rin"><button class="btn g" data-adsc="adsStep(1)">+</button><input id="adsAmount" inputmode="numeric" value="'+v+'" oninput="ADS.amtIn(this.value)"><button class="btn g" data-adsc="adsStep(-1)">−</button></div>';
+}
+function hint(){
+ var f=A.form;
+ if(f.kind==='banner')return T('يظهر البانر في الصفحة الرئيسية بدون مكافأة للمستخدم، ويُنشر بعد موافقة الإدارة.','The banner shows on the home page with no user reward, after admin approval.','Баннер показывается на главной странице без вознаграждения пользователю и публикуется после одобрения администратора.','Banner ana sayfada gösterilir, kullanıcıya ödül verilmez ve yönetici onayından sonra yayınlanır.');
+ if(isTg(f.link))return T('افتح الرابط وابدأ المهمة ثم ارجع إلى التطبيق. تُحسب المهمة بعد 5 ثوانٍ خارج التطبيق، ويتحقق البوت من انضمامك — أضف @spotlight_awards_bot مشرفاً في قناتك.','Open the link, start the task, then come back. It counts after 5 seconds outside the app and the bot verifies your join — add @spotlight_awards_bot as admin in your channel.','Откройте ссылку, начните задание и вернитесь в приложение. Задание засчитывается через 5 секунд вне приложения; бот проверяет подписку — добавьте @spotlight_awards_bot администратором в ваш канал.','Bağlantıyı açın, görevi başlatın ve uygulamaya dönün. Görev uygulama dışında 5 saniye sonra sayılır ve bot katılımınızı doğrular — @spotlight_awards_bot hesabını kanalınıza yönetici olarak ekleyin.');
+ return T('افتح الرابط وابدأ المهمة ثم ارجع إلى التطبيق. تُحسب المهمة بعد 5 ثوانٍ خارج التطبيق.','Open the link, start the task, then come back. It counts after 5 seconds outside the app.','Откройте ссылку, начните задание и вернитесь в приложение. Задание засчитывается через 5 секунд вне приложения.','Bağlantıyı açın, görevi başlatın ve uygulamaya dönün. Görev uygulama dışında 5 saniye sonra sayılır.');
 }
 function newPage(){
- var f=A.form,isT=f.kind==='task';
- var cost=isT?f.diamonds:f.days*50;
- var h='<div class="view">'+head(T('إنشاء إعلان','Create ad'));
- h+=card('<div class="ads-row" style="justify-content:space-between"><div><small style="color:var(--sub);font-size:12px">'+T('رصيدك','Your balance')+'</small><b style="display:flex;align-items:center;gap:6px;font-size:20px;font-weight:800;color:var(--tx)">'+num(A.mine?A.mine.balance:0)+' '+dm(15)+'</b></div></div>');
- h+='<div class="ads-btns" style="margin:0 0 6px"><button class="btn'+(isT?'':' g')+'" data-c="adsKind(\'task\')">'+T('مهمة','Task')+'</button><button class="btn'+(isT?' g':'')+'" data-c="adsKind(\'banner\')">'+T('بانر','Banner')+'</button></div>';
- h+='<div class="ads-fld"><label>'+T('عنوان الإعلان','Ad title')+'</label><input id="adsTitle" maxlength="90" value="'+esc(f.title||'')+'" placeholder="'+T('انضم إلى قناتنا','Join our channel')+'">';
- h+='<label>'+T('الرابط','Link')+'</label><input id="adsLink" dir="ltr" value="'+esc(f.link||'')+'" placeholder="https://t.me/username">';
- h+='<label>'+T('الصورة','Image')+'</label><div class="ads-up"><button class="btn g" data-c="adsPick()">'+T('اختيار صورة','Choose image')+'</button>'+(f.image?'<img src="'+f.image+'" alt="">':'')+'</div><input type="file" id="adsFile" accept="image/*" style="display:none">';
- if(isT){
-  h+='<label>'+T('عدد الماسات (أقل شيء 100)','Diamonds (minimum 100)')+'</label><div class="ads-step"><button data-c="adsStep(-100)">−</button><input id="adsAmount" type="number" min="100" step="2" value="'+f.diamonds+'"><button data-c="adsStep(100)">+</button></div>';
-  h+='<div class="ads-info"><span>'+T('يظهر لـ','Shown to')+'</span><b>'+Math.floor(f.diamonds/2)+' '+T('مستخدم','users')+'</b></div>';
-  h+='<div class="ads-info"><span>'+T('التكلفة','Cost')+'</span><b>'+num(cost)+' '+dm(13)+'</b></div>';
-  h+='<div class="ads-note">'+T('كل مستخدم يكمل المهمة يأخذ ماسة واحدة، ويتوقف الإعلان تلقائياً عند اكتمال العدد. أضف @spotlight_awards_bot مشرفاً في قناتك ليتحقق البوت من الانضمام.','Each user who completes gets 1 diamond, and the ad stops by itself when the count is reached. Add @spotlight_awards_bot as admin in your channel so the bot can verify joins.')+'</div>';
- } else {
-  h+='<label>'+T('عدد الأيام (1 - 30)','Days (1 - 30)')+'</label><div class="ads-step"><button data-c="adsDays(-1)">−</button><input id="adsDays" type="number" min="1" max="30" value="'+f.days+'"><button data-c="adsDays(1)">+</button></div>';
-  h+='<div class="ads-info"><span>'+T('سعر اليوم','Per day')+'</span><b>50 '+dm(13)+'</b></div>';
-  h+='<div class="ads-info"><span>'+T('التكلفة','Cost')+'</span><b>'+num(cost)+' '+dm(13)+'</b></div>';
-  h+='<div class="ads-note">'+T('البانر يظهر في الصفحة الرئيسية بدون مكافأة للمستخدم، ويُنشر بعد موافقة الإدارة.','The banner shows on the home page with no user reward, after admin approval.')+'</div>';
- }
- h+='</div>';
- h+='<div class="ads-btns" style="margin-top:16px"><button class="btn" data-c="adsSend()">'+T('إرسال للموافقة','Send for approval')+'</button></div>';
- return h+'<div style="height:96px"></div></div>';
+ var f=A.form,isB=f.kind==='banner';
+ var h='<div class="view">'+head(T('إعلان جديد','New ad','Новая реклама','Yeni reklam'));
+ h+='<div class="wseg"><i class="'+(!isB?'on':'')+'" data-adsc="adsKind(\'task\')">'+T('مهمة','Task','Задание','Görev')+'</i><i class="'+(isB?'on':'')+'" data-adsc="adsKind(\'banner\')">'+T('بانر','Banner','Баннер','Banner')+'</i></div>';
+ h+='<div class="card" style="padding:16px"><div class="fm" style="max-height:none">';
+ if(!isB)h+='<label>'+T('عنوان الإعلان','Ad title','Заголовок','Başlık')+'</label><input type="text" id="adsTitle" value="'+esc(f.title)+'" oninput="ADS.titleIn(this.value)">';
+ h+='<label>'+T('الرابط','Link','Ссылка','Bağlantı')+'</label><input type="text" id="adsLink" dir="ltr" placeholder="https://example.com" value="'+esc(f.link)+'" oninput="ADS.linkIn(this.value)">';
+ h+='<label>'+T('الصورة','Image','Изображение','Görsel')+'</label><div class="up"><img id="adsPv" src="'+esc(f.image||'')+'" alt="" style="'+(f.image?'':'display:none')+'"><span>'+T('اختيار صورة','Choose image','Выбрать изображение','Görsel seç')+'<input type="file" accept="image/*" id="adsFile" onchange="ADS.pickFile(this)"></span></div>';
+ h+='<label>'+(isB?T('عدد الأيام (1 - 30)','Days (1 - 30)','Дней (1 - 30)','Gün (1 - 30)'):T('عدد الماسات (100 على الأقل)','Diamonds (minimum 100)','Алмазы (мин. 100)','Elmas (en az 100)'))+'</label>'+stepper(isB?f.days:f.diamonds);
+ h+='</div></div>';
+ h+='<div class="card" id="adsSum">'+summary()+'</div>';
+ h+='<button class="btn" data-adsc="adsSend()" '+(A.busy?'disabled':'')+'>'+T('إرسال للمراجعة','Send for review','Отправить на проверку','İncelemeye gönder')+'</button>';
+ h+='<div class="ads-note" id="adsHint">'+hint()+'</div>';
+ return h+'<div style="height:90px"></div></div>';
 }
 function adminPage(){
- var p=A.pend||[],h='<div class="view">'+head(T('إعلانات بانتظار الموافقة','Ads awaiting approval'));
- if(A.pend===null)h+='<div class="ads-empty">'+T('جارٍ التحميل…','Loading…')+'</div>';
- else if(!p.length)h+='<div class="ads-empty">'+T('لا يوجد إعلانات بانتظار الموافقة','No ads awaiting approval')+'</div>';
- p.forEach(function(a){
-  var im=a.image?'<img class="ads-thumb" src="'+a.image+'" alt="">':'<div class="ads-thumb ph">'+dm(22)+'</div>';
-  var sub=(a.kind==='banner'?T('بانر','Banner')+' · '+a.days+' '+T('يوم','days'):T('مهمة','Task')+' · '+(a.users_total||Math.floor((a.diamonds||0)/2))+' '+T('مستخدم','users'));
-  h+=card('<div class="ads-row">'+im+'<div class="ads-t"><b>'+esc(a.title)+'</b><small>'+sub+' · '+a.diamonds+' '+dm(12)+'</small><small dir="ltr" style="color:var(--bl)">'+esc(a.link)+'</small></div></div>'+
-    '<div class="ads-btns"><button class="btn g" data-c="adsReject('+a.id+')">'+T('رفض','Reject')+'</button><button class="btn" data-c="adsApprove('+a.id+')">'+T('نشر','Publish')+'</button></div>'+
-    '<div class="ads-note">'+T('الرفض يعيد الماسات إلى رصيد المعلن.','Rejecting refunds the diamonds to the advertiser.')+'</div>');
- });
- return h+'<div style="height:96px"></div></div>';
+ var p=A.pend,h='<div class="view">'+head(T('إعلانات بانتظار الموافقة','Ads awaiting approval','Реклама на модерации','Onay bekleyen reklamlar'));
+ if(A.pend===null)h+='<div class="card"><div class="li"><div class="t">'+T('جارٍ التحميل…','Loading…','Загрузка…','Yükleniyor…')+'</div></div></div>';
+ else if(!p.length)h+='<div class="card"><div class="li"><div class="t" style="color:var(--sub)">'+T('لا يوجد إعلانات بانتظار الموافقة','No ads awaiting approval','Нет рекламы на модерации','Onay bekleyen reklam yok')+'</div></div></div>';
+ else h+=p.map(function(a){
+  var isB=a.kind==='banner';
+  var sub=isB?(T('بانر','Banner','Баннер','Banner')+' · '+a.days+' '+T('يوم','days','дн.','gün')+' · '+num(a.diamonds)+' '+T('ماسة','diamonds','алмаз','elmas')):(T('مهمة','Task','Задание','Görev')+' · '+num(a.users_total||0)+' '+T('مستخدم','users','польз.','kullanıcı')+' · '+num(a.diamonds)+' '+T('ماسة','diamonds','алмаз','elmas'));
+  var hh='<div class="card">';
+  if(isB&&a.image)hh+='<img class="ads-bimg" src="'+esc(a.image)+'" alt="">';
+  hh+='<div class="li">'+(isB?'':'<div class="si" style="background:var(--bl-2)">📣</div>')+'<div class="t">'+(isB?T('بانر','Banner','Баннер','Banner'):esc(a.title))+'<small>'+sub+'</small><small dir="ltr" style="color:var(--bl);direction:ltr;text-align:start">'+esc(a.link)+'</small></div></div>';
+  hh+='<div class="rbtns" style="padding:0 16px;margin-bottom:14px"><button class="btn g" data-adsc="adsReject('+a.id+')">'+T('رفض','Reject','Отклонить','Reddet')+'</button><button class="btn" data-adsc="adsApprove('+a.id+')">'+T('نشر','Publish','Опубликовать','Yayınla')+'</button></div>';
+  hh+='</div>';
+  return hh;
+ }).join('');
+ return h+'<div style="height:90px"></div></div>';
 }
+function page(t){
+ var h;
+ if(t==='tk')h=tasksPage();else if(t==='am')h=minePage();else if(t==='an')h=newPage();else if(t==='aa')h=adminPage();else h=tasksPage();
+ return String(h).replace('<div class="view"','<div class="view" data-ads="'+t+'"');
+}
+function enter(t){
+ A.tab=t;
+ if(t==='tk')api('/api/ads/feed','GET').then(function(j){A.feed=j;refresh()}).catch(function(){A.feed={tasks:[],banners:[]};refresh()});
+ if(t==='am'||t==='an')api('/api/ads/mine','GET').then(function(j){A.mine=j;if(t==='am')refresh()}).catch(function(){refresh()});
+ if(t==='aa')api('/api/admin/ads','GET').then(function(j){A.pend=j.pending||[];refresh()}).catch(function(){A.pend=[];refresh()});
+}
+function postFix(){try{var V=document.getElementById('views'),tb=document.getElementById('tbar'),vw=V?V.querySelector('.view'):null;if(tb)tb.classList.remove('on');if(vw&&!vw.__sb){vw.__sb=1;vw.addEventListener('scroll',function(){tb.classList.toggle('on',vw.scrollTop>24)},{passive:true})}}catch(e){}}
+function refresh(){var v=document.getElementById('views');if(!v)return;var cur=v.querySelector('.view');if(cur&&cur.getAttribute('data-ads')!==A.tab)return;try{v.innerHTML=page(A.tab);postFix();afterRender()}catch(e){}}
+function lot(){
+ var el=document.getElementById('adsLot');if(!el)return;
+ function run(){try{fetch('empty-tasks.json').then(function(r){return r.json()}).then(function(d){if(!el.isConnected||!window.lottie)return;window.lottie.loadAnimation({container:el,renderer:'svg',loop:true,autoplay:true,animationData:d})}).catch(function(){})}catch(e){}}
+ if(window.lottie)run();else if(window.loadLot)window.loadLot(run);
+}
+function afterRender(){patchBack();bbSync();lot()}
 
-function enter(tab){
- A._tab=tab;
- if(tab==='tk')api('/api/ads/feed','GET').then(function(j){A.feed=j;refresh()}).catch(function(){A.feed={tasks:[],banners:[]};refresh()});
- if(tab==='am'||tab==='an')api('/api/ads/mine','GET').then(function(j){A.mine=j;refresh()}).catch(function(){});
- if(tab==='aa')api('/api/admin/ads','GET').then(function(j){A.pend=j.pending||[];refresh()}).catch(function(){A.pend=[];refresh()});
+function setKind(k){A.form.kind=k;refresh()}
+function setFilt(f){A.filt=f;refresh()}
+function titleIn(v){A.form.title=v}
+function linkIn(v){A.form.link=v;var el=document.getElementById('adsHint');if(el)el.innerHTML=hint()}
+function amtIn(v){var n=Number(String(v).replace(/[^\d]/g,''));if(!n)return;if(A.form.kind==='banner'){A.form.days=Math.min(30,Math.max(1,n))}else{A.form.diamonds=Math.min(200000,Math.max(100,n-(n%2)))}var s=document.getElementById('adsSum');if(s)s.innerHTML=summary()}
+function step(d){
+ if(A.form.kind==='banner'){A.form.days=Math.min(30,Math.max(1,A.form.days+d));var i=document.getElementById('adsAmount');if(i)i.value=A.form.days}
+ else{A.form.diamonds=Math.min(200000,Math.max(100,A.form.diamonds+d*100));var i2=document.getElementById('adsAmount');if(i2)i2.value=A.form.diamonds}
+ var s=document.getElementById('adsSum');if(s)s.innerHTML=summary();
 }
-function openTask(id){
- var t=((A.feed&&A.feed.tasks)||[]).filter(function(x){return x.id===id})[0];
- if(!t)return;
- var im=t.image?'<img class="ads-big" src="'+t.image+'" alt="">':'';
- sheet('<div class="ads-sheet">'+im+'<h3>'+esc(t.title)+'</h3>'+
-  '<div class="ads-meta"><span>'+t.reward+' '+T('ماسة','diamond')+'</span><span>'+T('المتبقي','Left')+' '+t.left+'</span></div>'+
-  '<div class="ads-rule">'+T('افتح الرابط وابدأ المهمة، ثم ارجع إلى التطبيق. تُحسب المهمة بعد 5 ثوانٍ خارج التطبيق، ويتحقق البوت من انضمامك.','Open the link and start the task, then come back. It counts after 5 seconds outside the app, and the bot verifies your join.')+'</div>'+
-  '<button class="btn" data-c="adsStart('+t.id+')">'+T('ابدأ المهمة','Start the task')+'</button></div>');
+function pickFile(inp){var f=inp.files&&inp.files[0];if(!f)return;if(f.size>300000){toast(T('الصورة كبيرة، اختر أصغر','Image is too large','Изображение слишком большое','Görsel çok büyük'));return}
+ var r=new FileReader();r.onload=function(){A.form.image=String(r.result);var pv=document.getElementById('adsPv');if(pv){pv.src=A.form.image;pv.style.display='block'}};r.readAsDataURL(f)}
+function send(){
+ if(A.busy)return;
+ var f=A.form;
+ if(!okUrl(f.link)){toast(T('أدخل رابطاً صحيحاً يبدأ بـ https://','Enter a valid link starting with https://','Введите ссылку, начинающуюся с https://','https:// ile başlayan geçerli bir bağlantı girin'));return}
+ if(f.kind==='task'&&String(f.title).trim().length<3){toast(T('أدخل عنواناً للإعلان','Enter an ad title','Введите заголовок','Reklam başlığı girin'));return}
+ if(f.kind==='banner'&&!f.image){toast(T('اختر صورة البانر','Choose the banner image','Выберите изображение баннера','Banner görselini seçin'));return}
+ A.busy=true;
+ var body={kind:f.kind,title:f.kind==='banner'?'':f.title,link:f.link,image:f.image||'',diamonds:f.diamonds};
+ if(f.kind==='banner')body.days=f.days;
+ api('/api/ads','POST',body).then(function(j){A.busy=false;toast(T('أُرسل للمراجعة','Sent for review','Отправлено на проверку','İncelemeye gönderildi'));A.mine=null;A.form={kind:f.kind,title:'',link:'',diamonds:100,days:1,image:''};A.tab='am';navTo('am')})
+ .catch(function(e){A.busy=false;var m=e&&e.message||'';
+  if(m==='no_balance')toast(T('رصيدك لا يكفي','Not enough balance','Недостаточно средств','Yetersiz bakiye'));
+  else if(m==='bad_link')toast(T('الرابط غير صحيح','Invalid link','Неверная ссылка','Geçersiz bağlantı'));
+  else toast(T('تعذّر إرسال الإعلان','Could not send the ad','Не удалось отправить рекламу','Reklam gönderilemedi'))});
 }
+function approve(id){api('/api/admin/ads/'+id+'/approve','POST',{}).then(function(){toast(T('تم النشر','Published','Опубликовано','Yayınlandı'));A.pend=null;enter('aa')}).catch(function(){toast(T('تعذّر النشر','Could not publish','Не удалось опубликовать','Yayınlanamadı'))})}
+function reject(id){api('/api/admin/ads/'+id+'/reject','POST',{reason:''}).then(function(){toast(T('تم الرفض وإعادة الرصيد','Rejected and refunded','Отклонено, средства возвращены','Reddedildi, iade edildi'));A.pend=null;enter('aa')}).catch(function(){toast(T('تعذّر الرفض','Could not reject','Не удалось отклонить','Reddedilemedi'))})}
 function startTask(id){
- var t=((A.feed&&A.feed.tasks)||[]).filter(function(x){return x.id===id})[0];
- if(!t)return;
- close_();
+ var t=((A.feed&&A.feed.tasks)||[]).filter(function(x){return x.id===id})[0];if(!t)return;
  api('/api/ads/'+id+'/start','POST',{}).catch(function(){});
  A.started={id:id,at:Date.now()};
- var u=t.link||'';
- try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openTelegramLink)Telegram.WebApp.openTelegramLink(u);else window.open(u,'_blank')}catch(e){try{window.open(u,'_blank')}catch(x){}}
- toast(T('افتح المهمة ثم ارجع — تُحسب بعد 5 ثوانٍ','Open the task then come back — it counts after 5 seconds'));
+ try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openLink)Telegram.WebApp.openLink(t.link);else window.open(t.link,'_blank')}catch(e){}
+ toast(T('افتح المهمة ثم ارجع — تُحسب بعد 5 ثوانٍ','Open the task then come back — it counts after 5 seconds','Откройте задание и вернитесь — засчитывается через 5 секунд','Görevi açıp geri dönün — 5 saniye sonra sayılır'));
 }
 function onReturn(){
  if(!A.started)return;
- if(document.visibilityState!=='visible')return;
- if(Date.now()-A.started.at<5000)return;
- var id=A.started.id;A.started=null;
- api('/api/ads/'+id+'/complete','POST',{}).then(function(j){
-  toast('+'+j.diamonds+' '+T('ماسة','diamond'));
-  A.feed=null;enter('tk');
- }).catch(function(e){
-  var m=(e&&e.message)||'';
-  if(m==='join_required')toast(T('لم يتحقق البوت من انضمامك. انضم للقناة ثم أعد المحاولة.','The bot could not verify your join. Join the channel and try again.'));
-  else if(m==='verify_unavailable')toast(T('تعذّر التحقق الآن','Verification unavailable'));
-  else if(m==='too_fast')toast(T('ابقَ خارج التطبيق 5 ثوانٍ','Stay outside the app for 5 seconds'));
-  else toast(T('لم تُحسب المهمة','The task was not counted'));
- });
-}
-function setFilt(f){A.filt=f;refresh()}
-function setKind(k){A.form.kind=k;readForm();refresh()}
-function step(d){readForm();A.form.diamonds=Math.max(100,A.form.diamonds+(Number(d)||0));refresh()}
-function days(d){readForm();A.form.days=Math.min(30,Math.max(1,A.form.days+(Number(d)||0)));refresh()}
-function readForm(){
- var t=document.getElementById('adsTitle'),l=document.getElementById('adsLink'),a=document.getElementById('adsAmount'),d=document.getElementById('adsDays');
- if(t)A.form.title=t.value; if(l)A.form.link=l.value;
- if(a){var v=Math.round(Number(a.value)||100);if(v<100)v=100;if(v%2)v++;A.form.diamonds=v}
- if(d){var w=Math.round(Number(d.value)||1);A.form.days=Math.min(30,Math.max(1,w))}
-}
-function pick(){var f=document.getElementById('adsFile');if(f)f.click()}
-function onFile(ev){
- var file=ev.target.files&&ev.target.files[0];if(!file)return;
- var r=new FileReader();
- r.onload=function(){var im=new Image();im.onload=function(){
-  var mw=1344,mh=504,w=im.width,h=im.height,sc=Math.min(1,mw/w,mh/h);
-  w=Math.round(w*sc);h=Math.round(h*sc);
-  var c=document.createElement('canvas');c.width=w;c.height=h;
-  c.getContext('2d').drawImage(im,0,0,w,h);
-  var q=0.82,u=c.toDataURL('image/jpeg',q);
-  while(u.length>380000&&q>0.4){q-=0.12;u=c.toDataURL('image/jpeg',q)}
-  A.form.image=u;refresh();
- };im.src=r.result};
- r.readAsDataURL(file);
-}
-function send(){
- readForm();
- var f=A.form;
- if(!f.title||f.title.trim().length<3){toast(T('اكتب عنواناً','Write a title'));return}
- if(!/^https?:\/\/t\.me\/[A-Za-z0-9_]{4,64}\/?$/.test((f.link||'').trim())){toast(T('الرابط لازم يكون رابط تيليجرام','The link must be a Telegram link'));return}
- if(f.kind==='task'&&(!f.diamonds||f.diamonds<100)){toast(T('أقل شيء 100 ماسة','Minimum 100 diamonds'));return}
- if(A.busy)return;A.busy=true;
- api('/api/ads','POST',{kind:f.kind,title:f.title.trim(),link:f.link.trim(),image:f.image||'',diamonds:f.diamonds,days:f.days}).then(function(j){
-  A.busy=false;toast(T('أُرسل للمراجعة','Sent for review'));
-  A.form={kind:'task',diamonds:100,days:1,image:''};
-  if(A.mine&&typeof j.balance==='number')A.mine.balance=j.balance;
-  nav('am');
- }).catch(function(e){
-  A.busy=false;
-  var m=(e&&e.message)||'';
-  if(m==='no_balance')toast(T('رصيدك لا يكفي','Not enough balance'));
-  else if(m==='bad_link')toast(T('الرابط غير صالح','Invalid link'));
-  else toast(T('تعذّر إنشاء الإعلان','Could not create the ad'));
- });
-}
-function approve(id){api('/api/admin/ads/'+id+'/approve','POST',{}).then(function(){toast(T('تم النشر','Published'));A.pend=null;enter('aa')}).catch(function(){toast(T('تعذّر النشر','Could not publish'))})}
-function reject(id){api('/api/admin/ads/'+id+'/reject','POST',{reason:''}).then(function(){toast(T('تم الرفض وإعادة الرصيد','Rejected and refunded'));A.pend=null;enter('aa')}).catch(function(){toast(T('تعذّر الرفض','Could not reject'))})}
-function balLbl(){return A.mine?num(A.mine.balance)+' ':' '}
-function afterRender(){
- var f=document.getElementById('adsFile');
- if(f&&!f.__b){f.__b=1;f.addEventListener('change',onFile)}
- var e=document.getElementById('adsEmptyL');
- if(e&&!e.__l&&window.lottie){
-  e.__l=1;
-  fetch('empty-tasks.json').then(function(r){return r.json()}).then(function(d){
-   window.lottie.loadAnimation({container:e,renderer:'svg',loop:true,autoplay:true,animationData:d});
-  }).catch(function(){});
- }
- banner();
-}
-function banner(){
- var el=document.getElementById('adsBn');if(!el)return;
- var bs=(A.feed&&A.feed.banners)||[];
- if(!bs.length){el.innerHTML='';el.style.display='none';return}
- if(el.__n===bs.length&&el.querySelector('.ads-sl'))return;
- el.__n=bs.length;el.style.display='';
- el.innerHTML=bs.map(function(b,i){return '<div class="ads-sl'+(i===0?' on':'')+'" data-u="'+esc(b.link)+'" style="background-image:url('+(b.image||'')+')"></div>'}).join('');
- var idx=0,slides=[].slice.call(el.querySelectorAll('.ads-sl'));
- function show(n){idx=(n+slides.length)%slides.length;slides.forEach(function(s,i){s.classList.toggle('on',i===idx)})}
- function tick(){clearTimeout(A.timer);A.timer=setTimeout(function(){show(idx+1);tick()},2000)}
- el.onclick=function(ev){var s=ev.target.closest('.ads-sl');if(!s)return;var u=s.getAttribute('data-u');try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openTelegramLink)Telegram.WebApp.openTelegramLink(u);else window.open(u,'_blank')}catch(e){}};
- var sx=0;
- el.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;clearTimeout(A.timer)},{passive:true});
- el.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>30)show(idx+(dx<0?1:-1));tick()},{passive:true});
- tick();
+ var s=A.started;
+ if(Date.now()-s.at<6000)return;
+ A.started=null;
+ api('/api/ads/'+s.id+'/complete','POST',{}).then(function(j){toast(T('تمت المهمة، +1 ماسة','Task done, +1 diamond','Задание выполнено, +1 алмаз','Görev tamam, +1 elmas'));A.feed=null;A.mine=null;if(A.tab==='tk')enter('tk')})
+ .catch(function(e){var m=e&&e.message||'';
+  if(m==='join_required')toast(T('لم يتم التحقق من انضمامك','Could not verify your join','Не удалось проверить подписку','Katılımınız doğrulanamadı'));
+  else if(m==='verify_unavailable')toast(T('تعذّر التحقق، حاول لاحقاً','Verification unavailable, try later','Проверка недоступна, попробуйте позже','Doğrulama kullanılamıyor, sonra deneyin'));
+  else if(m==='already')return;
+  else if(m==='full')toast(T('اكتمل عدد المشاركين','The task is full','Задание заполнено','Görev doldu'))});
 }
 document.addEventListener('visibilitychange',onReturn);
 window.addEventListener('focus',onReturn);
+function openLink(u){try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openLink)Telegram.WebApp.openLink(u);else window.open(u,'_blank')}catch(e){}}
+function navTo(t){try{var host=document.getElementById('app')||document.body;var d=document.createElement('div');d.setAttribute('data-c',"go('"+t+"')");d.style.display='none';host.appendChild(d);d.click();d.remove()}catch(e){}}
 document.addEventListener('click',function(e){
- var el=e.target&&e.target.closest?e.target.closest('[data-c]'):null;
- if(!el)return;
- var c=el.getAttribute('data-c')||'';
- var m=/^ads(Open|Start|Filt|Kind|Pick|Send|Approve|Reject|New|Step|Days)\(?(.*)\)$/.exec(c);
+ var el=e.target&&e.target.closest?e.target.closest('[data-adsc]'):null;if(!el)return;
+ var c=el.getAttribute('data-adsc')||'';
+ var m=/^ads(Open|Start|Filt|Kind|Send|Approve|Reject|New|Step)\((.*)\)$/.exec(c);
  if(!m)return;
  e.preventDefault();e.stopPropagation();
- var f={Open:openTask,Start:startTask,Filt:setFilt,Kind:setKind,Pick:pick,Send:send,Approve:approve,Reject:reject,New:function(){nav('an')},Step:step,Days:days}[m[1]];
+ var f={Open:openLink,Start:startTask,Filt:setFilt,Kind:setKind,Send:send,Approve:approve,Reject:reject,New:function(){A.tab='an';navTo('an')},Step:step}[m[1]];
  if(!f)return;
- var a=m[2].trim()?m[2].split(',').map(function(x){x=x.trim();return /^-?\d+$/.test(x)?Number(x):x.replace(/^'|'$/g,'')}):[];
+ var a=m[2].trim()?m[2].split(',').map(function(x){x=x.trim();return /^-?\d+$/.test(x)?Number(x):x.replace(/^'|'$/g,'').replace(/^"|"$/g,'')}):[];
  f.apply(null,a);
 },true);
-return {page:page,enter:enter,afterRender:afterRender,balLbl:balLbl,_A:A};
+function balLbl(){try{var m=A.mine;if(!m||typeof m.balance!=='number')return '';return String(m.balance).replace(/\B(?=(\d{3})+(?!\d))/g,',')+' '}catch(e){return ''}}
+return {page:page,enter:enter,afterRender:afterRender,balLbl:balLbl,linkIn:linkIn,titleIn:titleIn,amtIn:amtIn,pickFile:pickFile,_A:A};
 })();
 
 </script>
+
 
 
 
