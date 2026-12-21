@@ -1822,7 +1822,8 @@ window.addEventListener("resize",later);
 #app .ads-thumb.ph{display:flex;align-items:center;justify-content:center;color:var(--sub)}
 #app .ads-t{flex:1;min-width:0}
 #app .ads-t b{display:block;font-size:14px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#app .ads-t small{display:block;color:var(--sub);font-size:12px;margin-top:4px}
+#app .ads-t small{display:block;color:var(--sub);font-size:12px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .ads-t small svg{display:inline-block;vertical-align:-2px;flex:none}
 #app .ads-card{margin-bottom:10px}
 #app .ads-btns{display:flex;gap:8px;margin-top:10px}
 #app .ads-btns .btn{flex:1;font-size:14px;padding:13px;border-radius:22px;margin:0}
@@ -1920,17 +1921,17 @@ function minePage(){
  else if(m&&!list.length)h+='<div class="ads-empty">'+T('لا يوجد شيء في هذا القسم','Nothing in this section')+'</div>';
  list.forEach(function(a){
   var im=a.image?'<img class="ads-thumb" src="'+a.image+'" alt="">':'<div class="ads-thumb ph">'+dm(22)+'</div>';
-  var sub=(a.kind==='banner'?(T('بانر','Banner')+' · '+a.days+' '+T('يوم','days')+' · '+a.diamonds+' '+dm(12)):(T('مهمة','Task')+' · '+a.users_total+' '+T('مستخدم','users')));
+  var sub=(a.kind==='banner'?(T('بانر','Banner')+' · '+a.days+' '+T('يوم','days')+' · '+a.diamonds+' '+dm(12)):(T('مهمة','Task')+' · '+(a.users_total||Math.floor((a.diamonds||0)/2))+' '+T('مستخدم','users')));
   var h2='<div class="ads-row">'+im+'<div class="ads-t"><b>'+esc(a.title)+'</b><small>'+sub+'</small></div>'+statusChip(a.status)+'</div>';
-  if(a.kind==='task'&&a.status==='active')h2+='<div class="ads-prog"><i style="width:'+Math.min(100,Math.round(100*a.users_done/Math.max(1,a.users_total)))+'%"></i></div><div class="ads-t"><small>'+a.users_done+' / '+a.users_total+' '+T('مستخدم','users')+'</small></div>';
+  if(a.kind==='task'&&a.status==='active')h2+='<div class="ads-prog"><i style="width:'+Math.min(100,Math.round(100*a.users_done/Math.max(1,(a.users_total||Math.floor((a.diamonds||0)/2)))))+'%"></i></div><div class="ads-t"><small>'+a.users_done+' / '+(a.users_total||Math.floor((a.diamonds||0)/2))+' '+T('مستخدم','users')+'</small></div>';
   if(a.kind==='banner'&&a.status==='active'&&a.ends_at)h2+='<div class="ads-t" style="margin-top:8px"><small>'+T('ينتهي','Ends')+' '+new Date(a.ends_at).toLocaleString()+'</small></div>';
   if(a.status==='rejected')h2+='<div class="ads-t" style="margin-top:8px"><small>'+T('أُعيدت','Refunded')+' '+a.diamonds+' '+dm(12)+' '+T('إلى رصيدك','to your balance')+(a.reason?' · '+esc(a.reason):'')+'</small></div>';
   return h2;
  });
  h+=list.map(function(a){var im=a.image?'<img class="ads-thumb" src="'+a.image+'" alt="">':'<div class="ads-thumb ph">'+dm(22)+'</div>';
-  var sub=(a.kind==='banner'?(T('بانر','Banner')+' · '+a.days+' '+T('يوم','days')+' · '+a.diamonds+' '+dm(12)):(T('مهمة','Task')+' · '+a.users_total+' '+T('مستخدم','users')));
+  var sub=(a.kind==='banner'?(T('بانر','Banner')+' · '+a.days+' '+T('يوم','days')+' · '+a.diamonds+' '+dm(12)):(T('مهمة','Task')+' · '+(a.users_total||Math.floor((a.diamonds||0)/2))+' '+T('مستخدم','users')));
   var inner='<div class="ads-row">'+im+'<div class="ads-t"><b>'+esc(a.title)+'</b><small>'+sub+'</small></div>'+statusChip(a.status)+'</div>';
-  if(a.kind==='task'&&a.status==='active')inner+='<div class="ads-prog"><i style="width:'+Math.min(100,Math.round(100*a.users_done/Math.max(1,a.users_total)))+'%"></i></div><div class="ads-t"><small>'+a.users_done+' / '+a.users_total+' '+T('مستخدم','users')+'</small></div>';
+  if(a.kind==='task'&&a.status==='active')inner+='<div class="ads-prog"><i style="width:'+Math.min(100,Math.round(100*a.users_done/Math.max(1,(a.users_total||Math.floor((a.diamonds||0)/2)))))+'%"></i></div><div class="ads-t"><small>'+a.users_done+' / '+(a.users_total||Math.floor((a.diamonds||0)/2))+' '+T('مستخدم','users')+'</small></div>';
   if(a.kind==='banner'&&a.status==='active'&&a.ends_at)inner+='<div class="ads-t" style="margin-top:8px"><small>'+T('ينتهي','Ends')+' '+new Date(a.ends_at).toLocaleString()+'</small></div>';
   if(a.status==='rejected')inner+='<div class="ads-t" style="margin-top:8px"><small>'+T('أُعيدت','Refunded')+' '+a.diamonds+' '+dm(12)+' '+T('إلى رصيدك','to your balance')+(a.reason?' · '+esc(a.reason):'')+'</small></div>';
   return card(inner);
@@ -1967,7 +1968,7 @@ function adminPage(){
  else if(!p.length)h+='<div class="ads-empty">'+T('لا يوجد إعلانات بانتظار الموافقة','No ads awaiting approval')+'</div>';
  p.forEach(function(a){
   var im=a.image?'<img class="ads-thumb" src="'+a.image+'" alt="">':'<div class="ads-thumb ph">'+dm(22)+'</div>';
-  var sub=(a.kind==='banner'?T('بانر','Banner')+' · '+a.days+' '+T('يوم','days'):T('مهمة','Task')+' · '+a.users_total+' '+T('مستخدم','users'));
+  var sub=(a.kind==='banner'?T('بانر','Banner')+' · '+a.days+' '+T('يوم','days'):T('مهمة','Task')+' · '+(a.users_total||Math.floor((a.diamonds||0)/2))+' '+T('مستخدم','users'));
   h+=card('<div class="ads-row">'+im+'<div class="ads-t"><b>'+esc(a.title)+'</b><small>'+sub+' · '+a.diamonds+' '+dm(12)+'</small><small dir="ltr" style="color:var(--bl)">'+esc(a.link)+'</small></div></div>'+
     '<div class="ads-btns"><button class="btn g" data-c="adsReject('+a.id+')">'+T('رفض','Reject')+'</button><button class="btn" data-c="adsApprove('+a.id+')">'+T('نشر','Publish')+'</button></div>'+
     '<div class="ads-note">'+T('الرفض يعيد الماسات إلى رصيد المعلن.','Rejecting refunds the diamonds to the advertiser.')+'</div>');
